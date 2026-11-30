@@ -1,0 +1,12 @@
+﻿# File cadangan (backup) versi lama â€” tidak perlu dipublikasikan
+*.backup
+*.pre-*.html
+*.pre-*.css
+*.pre-*.js
+
+# Folder kosong / sampah sistem
+/MMI
+.vercel/
+node_modules/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunia Bakteri – Multimedia Pembelajaran Biologi Interaktif</title>
+  <meta name="theme-color" content="#35533E" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A6%A0%3C/text%3E%3C/svg%3E" />
+  <meta name="description"
+    content="Multimedia pembelajaran interaktif Biologi SMA/MA tentang Dunia Bakteri. Eksplorasi, amati, dan identifikasi bakteri secara virtual." />
+  <meta name="color-scheme" content="light dark" />
+  <script>/* Tema: terapkan sebelum render untuk mencegah flash */(function () { try { var t = localStorage.getItem('dunia-bakteri-theme'); if (t !== 'light' && t !== 'dark') { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } document.documentElement.setAttribute('data-theme', t); } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); } })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+
+  <!-- ===== ANIMATED BACKGROUND BACTERIA ===== -->
+  <div class="bg-bacteria-container" id="bgBacteria"></div>
+
+  <!-- ===== TOP NAV BAR (hidden on landing) ===== -->
+  <header class="top-nav" id="topNav">
+    <button class="tn-home-btn" id="tnHomeBtn" onclick="goHome()">
+      <span class="tn-logo-text">Dunia <strong>Bakteri</strong></span>
+    </button>
+    <nav class="tn-links" id="tnLinks">
+      <a href="#" class="tn-link" data-page="objectives" onclick="navigateTo('objectives'); return false;">Tujuan</a>
+      <a href="#" class="tn-link" data-page="material" onclick="navigateTo('material'); return false;">Materi</a>
+      <a href="#" class="tn-link" data-page="types" onclick="navigateTo('types'); return false;">Jenis</a>
+      <a href="#" class="tn-link" data-page="microscope" onclick="navigateTo('microscope'); return false;">Lab</a>
+      <a href="#" class="tn-link" data-page="experiment" onclick="navigateTo('experiment'); return false;">Eksperimen</a>
+      <a href="#" class="tn-link" data-page="quiz" onclick="navigateTo('quiz'); return false;">Kuis</a>
+      <a href="#" class="tn-link" data-page="evaluation" onclick="navigateTo('evaluation'); return false;">Evaluasi</a>
+      <a href="#" class="tn-link" data-page="references" onclick="navigateTo('references'); return false;">Referensi</a>
+    </nav>
+    <div class="tn-progress-wrap">
+      <span class="tn-progress-label" id="tnProgressLabel">0%</span>
+      <div class="tn-progress-bar">
+        <div id="tnProgressBar"></div>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle" aria-label="Ganti ke mode gelap" aria-pressed="false"
+      title="Ganti ke mode gelap"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg></button>
+    <button class="hamburger-top" id="hamburgerTop" onclick="openDrawer()">☰</button>
+  </header>
+
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span>Dunia Bakteri</span>
+      <button onclick="closeDrawer()">✕</button>
+    </div>
+    <nav class="drawer-links" id="drawerLinks">
+      <a href="#" data-page="home" onclick="goHome(); return false;">Beranda</a>
+      <a href="#" data-page="objectives" onclick="navigateTo('objectives'); return false;">Tujuan Belajar</a>
+      <a href="#" data-page="material" onclick="navigateTo('material'); return false;">Materi</a>
+      <a href="#" data-page="types" onclick="navigateTo('types'); return false;">Jenis Bakteri</a>
+      <a href="#" data-page="microscope" onclick="navigateTo('microscope'); return false;">Lab Mikroskop</a>
+      <a href="#" data-page="experiment" onclick="navigateTo('experiment'); return false;">Eksperimen</a>
+      <a href="#" data-page="quiz" onclick="navigateTo('quiz'); return false;">Kuis</a>
+      <a href="#" data-page="evaluation" onclick="navigateTo('evaluation'); return false;">Evaluasi</a>
+      <a href="#" data-page="references" onclick="navigateTo('references'); return false;">Referensi</a>
+    </nav>
+    <div class="drawer-progress">
+      <span>Progress: <b id="drawerProgress">0%</b></span>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="drawerProgressBar"></div>
+      </div>
+      <div class="drawer-badges" id="drawerBadges"></div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent" tabindex="-1">
+
+    <!-- ========== LANDING PAGE ========== -->
+    <section class="page active landing-page" id="page-home">
+
+      <!-- HERO -->
+      <nav class="hero-nav" aria-label="Navigasi utama">
+        <button type="button" class="hero-logo" onclick="goHome()" aria-label="Dunia Bakteri, kembali ke beranda">
+          <span>Dunia <strong>Bakteri</strong></span>
+        </button>
+        <div class="hero-nav-links">
+          <a href="#" onclick="navigateTo('objectives'); return false;">Tujuan</a>
+          <a href="#" onclick="navigateTo('material'); return false;">Materi</a>
+          <a href="#" onclick="navigateTo('types'); return false;">Jenis</a>
+          <a href="#" onclick="navigateTo('microscope'); return false;">Lab</a>
+          <a href="#" onclick="navigateTo('quiz'); return false;">Kuis</a>
+          <button type="button" class="btn-nav-cta" onclick="scrollToMenus()">Mulai Belajar <span
+              aria-hidden="true">→</span></button>
+          <button type="button" class="theme-toggle" aria-label="Ganti ke mode gelap" aria-pressed="false"
+            title="Ganti ke mode gelap"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg></button>
+        </div>
+        <button type="button" class="hamburger-top" id="hamburgerTop2" onclick="openDrawer()"
+          aria-label="Buka menu navigasi"><span aria-hidden="true">☰</span></button>
+      </nav>
+
+      <header class="landing-hero">
+        <div class="lh-bg-shapes" aria-hidden="true">
+          <div class="lh-shape s1"></div>
+          <div class="lh-shape s2"></div>
+          <div class="lh-shape s3"></div>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-left">
+            <p class="lh-badge"><span class="badge-dot" aria-hidden="true"></span> Multimedia Pembelajaran Biologi
+              SMA/MA</p>
+            <h1 class="lh-title">Jelajahi Dunia <span class="accent-word">Bakteri</span></h1>
+            <p class="lh-subtitle">Mengenal, mengamati, dan mengidentifikasi bakteri melalui materi interaktif, kuis,
+              dan laboratorium mikroskop virtual.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-start-big" onclick="scrollToMenus()">Mulai Eksplorasi <span
+                  class="btn-arrow" aria-hidden="true">↓</span></button>
+              <button type="button" class="btn-secondary-outline" onclick="navigateTo('objectives')">Lihat Tujuan
+                Belajar</button>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-illustration hero-mascot-card">
+              <img class="hero-mascot-img" src="asset/images/landing/icon.png" width="1008" height="965" alt="Maskot Dunia Bakteri: dua peneliti muda berjas lab" decoding="async" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+
+        <ul class="hero-stats" aria-label="Ringkasan isi pembelajaran">
+          <li class="stat-item"><span class="stat-num">8</span><span class="stat-label">Modul Pembelajaran</span></li>
+          <li class="stat-item"><span class="stat-num" id="statQuizCount">15</span><span class="stat-label">Soal Kuis
+              Interaktif</span></li>
+          <li class="stat-item"><span class="stat-num">4</span><span class="stat-label">Bentuk Bakteri Dipelajari</span>
+          </li>
+          <li class="stat-item"><span class="stat-num">1</span><span class="stat-label">Lab Virtual Mikroskop</span>
+          </li>
+        </ul>
+
+        <form class="hero-search-wrap" role="search" onsubmit="heroSearch(); return false;">
+          <p class="hs-label" id="hsLabel">Cari materi atau navigasi cepat</p>
+          <div class="hs-row">
+            <div class="hs-field">
+              <span class="hs-field-icon" aria-hidden="true">📚</span>
+              <label class="sr-only" for="heroSearchInput">Cari materi, bakteri, atau topik</label>
+              <input type="text" id="heroSearchInput" placeholder="Cari materi, bakteri, topik..." autocomplete="off">
+            </div>
+            <div class="hs-field">
+              <span class="hs-field-icon" aria-hidden="true">🗂️</span>
+              <label class="sr-only" for="heroTopicSelect">Pilih topik</label>
+              <select id="heroTopicSelect" onchange="if(this.value) navigateTo(this.value)">
+                <option value="">-- Pilih Topik --</option>
+                <option value="objectives">Tujuan Belajar</option>
+                <option value="material">Materi Bakteri</option>
+                <option value="types">Jenis Bakteri</option>
+                <option value="microscope">Lab Mikroskop</option>
+                <option value="experiment">Eksperimen</option>
+                <option value="quiz">Kuis</option>
+                <option value="evaluation">Evaluasi</option>
+                <option value="references">Referensi</option>
+              </select>
+            </div>
+            <button type="submit" class="hs-search-btn">Cari</button>
+          </div>
+          <p class="hero-search-msg" id="heroSearchMsg" role="status" aria-live="polite"></p>
+        </form>
+      </header>
+
+      <!-- MENU SECTION -->
+      <div class="menu-section" id="flowchartSection">
+        <div class="menu-section-header">
+          <div>
+            <span class="section-eyebrow">Modul belajar</span>
+            <h2 class="ms-title">Modul <span>Pembelajaran</span></h2>
+            <p class="ms-subtitle">Pilih modul yang ingin kamu eksplorasi</p>
+          </div>
+          <div class="ms-filter-tabs" role="group" aria-label="Filter modul">
+            <button type="button" class="ms-filter-tab active" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="ms-filter-tab" data-filter="teori" aria-pressed="false">Teori</button>
+            <button type="button" class="ms-filter-tab" data-filter="praktik" aria-pressed="false">Praktik</button>
+            <button type="button" class="ms-filter-tab" data-filter="evaluasi" aria-pressed="false">Evaluasi</button>
+          </div>
+        </div>
+
+        <!-- 8 MENU CARDS (New Style) -->
+        <div class="menu-grid" id="menuGrid">
+          <div class="menu-card" data-page="objectives" onclick="navigateTo('objectives')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-Tujuan Belajar.png" alt="Tujuan Belajar" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">01</span>
+            </div>
+            <div class="mc-body">
+              <h3>Tujuan Belajar</h3>
+              <p>9 kompetensi yang akan kamu kuasai dalam pembelajaran ini</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags">
+                <span class="mc-tag">Teori</span>
+              </div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-objectives"></div>
+          </div>
+
+          <div class="menu-card" data-page="material" onclick="navigateTo('material')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-Materi.png" alt="Materi" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">02</span>
+            </div>
+            <div class="mc-body">
+              <h3>Materi</h3>
+              <p>Pengertian, ciri-ciri, struktur, bentuk, dan manfaat bakteri</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Teori</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-material"></div>
+          </div>
+
+          <div class="menu-card" data-page="types" onclick="navigateTo('types')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-Jenis bakteri.png" alt="Jenis Bakteri" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">03</span>
+            </div>
+            <div class="mc-body">
+              <h3>Jenis Bakteri</h3>
+              <p>Eksplorasi coccus, bacillus, spirillum, vibrio beserta contohnya</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Teori</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-types"></div>
+          </div>
+
+          <div class="menu-card featured" data-page="microscope" onclick="navigateTo('microscope')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-Lab.png" alt="Lab Mikroskop" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">04</span>
+              <span class="mc-badge-featured">⭐ Unggulan</span>
+            </div>
+            <div class="mc-body">
+              <h3>Lab Mikroskop</h3>
+              <p>Simulasi mikroskop virtual – pilih preparat, atur lensa &amp; fokus</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Praktik</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-microscope"></div>
+          </div>
+
+          <div class="menu-card" data-page="experiment" onclick="navigateTo('experiment')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-eksperiment.png" alt="Eksperimen" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">05</span>
+            </div>
+            <div class="mc-body">
+              <h3>Eksperimen</h3>
+              <p>Amati preparat dan catat hasil pengamatan di tabel ilmiah</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Praktik</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-experiment"></div>
+          </div>
+
+          <div class="menu-card" data-page="quiz" onclick="navigateTo('quiz')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-kuis.png" alt="Kuis" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">06</span>
+            </div>
+            <div class="mc-body">
+              <h3>Kuis</h3>
+              <p>Pilihan ganda, true/false, dan identifikasi gambar interaktif</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Evaluasi</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-quiz"></div>
+          </div>
+
+          <div class="menu-card" data-page="evaluation" onclick="navigateTo('evaluation')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-Evaliasi.png" alt="Evaluasi" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">07</span>
+            </div>
+            <div class="mc-body">
+              <h3>Evaluasi</h3>
+              <p>Dashboard skor, progress belajar, dan badge pencapaian</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Evaluasi</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-evaluation"></div>
+          </div>
+
+          <div class="menu-card" data-page="references" onclick="navigateTo('references')">
+            <div class="mc-img-area">
+              <div class="mc-img-bg"></div>
+              <img class="mc-icon-img" src="asset/images/landing/Hero-Profil.png" alt="Referensi" loading="lazy" decoding="async" />
+              <span class="mc-number-tag">08</span>
+            </div>
+            <div class="mc-body">
+              <h3>Referensi</h3>
+              <p>Sumber buku teks, artikel ilmiah, dan tentang multimedia ini</p>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-tags"><span class="mc-tag">Info</span></div>
+              <div class="mc-arrow">→</div>
+            </div>
+            <div class="mc-status" id="status-references"></div>
+          </div>
+        </div>
+        <!-- Overall progress on landing -->
+        <div class="landing-progress-bar">
+          <div class="lpb-label">
+            <span>Progress Keseluruhan</span>
+            <span id="landingProgressPct">0 / 8 menu dikunjungi</span>
+          </div>
+          <div class="lpb-track">
+            <div class="lpb-fill" id="landingProgressFill"></div>
+          </div>
+          <div class="lpb-badges" id="landingBadges"></div>
+        </div>
+      </div>
+      <!-- ========== WHY SECTION ========== -->
+      <section class="why-section" id="whySection" aria-labelledby="whyTitle">
+        <div class="why-container">
+          <div class="section-head">
+            <span class="section-eyebrow">Mengapa belajar di sini</span>
+            <h2 id="whyTitle" class="why-title">Belajar Biologi yang <span class="why-highlight">interaktif</span> dan
+              terarah</h2>
+            <p>Setiap modul dirancang agar kamu memahami konsep, mencoba sendiri, lalu mengukur hasil belajarmu.</p>
+          </div>
+          <ul class="feature-grid">
+            <li class="feature-tile">
+              <div class="ft-icon" aria-hidden="true"><img src="asset/images/landing/Hero-Lab.png" alt="" loading="lazy" decoding="async" /></div>
+              <h3>Lab Virtual</h3>
+              <p>Simulasi mikroskop interaktif tanpa perlu peralatan fisik.</p>
+            </li>
+            <li class="feature-tile">
+              <div class="ft-icon" aria-hidden="true"><img src="asset/images/landing/Hero-Tujuan Belajar.png" alt="" loading="lazy" decoding="async" /></div>
+              <h3>Belajar Terarah</h3>
+              <p>Tujuan pembelajaran yang jelas dan terstruktur.</p>
+            </li>
+            <li class="feature-tile">
+              <div class="ft-icon" aria-hidden="true"><img src="asset/images/landing/Hero-Evaliasi.png" alt="" loading="lazy" decoding="async" /></div>
+              <h3>Pantau Progress</h3>
+              <p>Dashboard evaluasi untuk memantau perkembangan belajarmu.</p>
+            </li>
+            <li class="feature-tile">
+              <div class="ft-icon" aria-hidden="true"><img src="asset/images/landing/Icon-Bakteri Explorer.png" alt="" loading="lazy" decoding="async" /></div>
+              <h3>Raih Badge</h3>
+              <p>Dapatkan penghargaan setiap kamu menyelesaikan modul.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========== ALUR BELAJAR ========== -->
+      <section class="mascot-guide-section" id="mascotGuide" aria-labelledby="flowTitle">
+        <div class="mg-container">
+          <div class="section-head">
+            <span class="section-eyebrow">Alur belajar</span>
+            <h2 id="flowTitle">Dua jalur belajar yang saling melengkapi</h2>
+            <p>Pilih jalur sesuai kebutuhanmu, atau jalani keduanya secara berurutan.</p>
+          </div>
+          <div class="flow-grid">
+            <article class="flow-card">
+              <h3>Jalur Praktikum</h3>
+              <p>Untuk mengamati dan mencatat bakteri secara langsung di lab virtual.</p>
+              <ol>
+                <li>Pilih modul pembelajaran</li>
+                <li>Ikuti panduan lab</li>
+                <li>Catat hasil pengamatan</li>
+              </ol>
+            </article>
+            <article class="flow-card">
+              <h3>Jalur Teori</h3>
+              <p>Untuk memahami konsep bakteri dan menguji pemahamanmu.</p>
+              <ol>
+                <li>Baca materi teori</li>
+                <li>Kerjakan kuis interaktif</li>
+                <li>Lihat progress di evaluasi</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CTA ========== -->
+      <section class="cta-band" aria-labelledby="ctaTitle">
+        <div>
+          <h2 id="ctaTitle">Siap menjelajahi dunia mikroorganisme?</h2>
+          <p>Mulai dari modul mana pun, progres belajarmu tercatat otomatis selama kamu menggunakan aplikasi ini.</p>
+          <button type="button" class="btn-cta btn-mg-start" onclick="scrollToMenus()">Mulai Eksplorasi <span
+              aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <!-- /page-home -->
+    </section>
+
+    <!-- ========== PAGE: OBJECTIVES ========== -->
+    <section class="page" id="page-objectives">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Tujuan Pembelajaran</h1>
+        <p class="page-desc">Setelah mempelajari multimedia ini, kamu diharapkan mampu memahami dan menguasai kompetensi
+          berikut:</p>
+      </div>
+      <div class="objectives-list" id="objectivesList"></div>
+      <div class="objectives-footer">
+        <button class="btn btn-primary" onclick="navigateTo('material')">📚 Lanjut ke Materi →</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: MATERIAL ========== -->
+    <section class="page" id="page-material">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Materi Pembelajaran</h1>
+        <p class="page-desc">Eksplorasi materi secara interaktif. Pilih modul yang ingin kamu pelajari.</p>
+      </div>
+      <div class="material-tabs">
+        <button class="mat-tab active" data-tab="intro">A. Pengertian</button>
+        <button class="mat-tab" data-tab="features">B. Ciri-Ciri</button>
+        <button class="mat-tab" data-tab="structure">C. Struktur</button>
+        <button class="mat-tab" data-tab="shapes">D. Bentuk</button>
+        <button class="mat-tab" data-tab="benefits">E. Manfaat & Dampak</button>
+        <button class="mat-tab" data-tab="videos">F. Video Materi</button>
+      </div>
+
+      <!-- TAB: INTRO -->
+      <div class="mat-content active" id="mat-intro">
+        <div class="mat-hero-card">
+          <div class="mat-hero-left">
+            <h2>Pengertian Bakteri</h2>
+            <p>Bakteri berasal dari kata Yunani <em>bakterion</em> yang berarti "batang kecil." Bakteri adalah organisme
+              <strong>prokariotik</strong> bersel satu (uniseluler) yang tidak memiliki membran inti sel.
+            </p>
+            <div class="fact-chips">
+              <span class="chip">🔵 Prokariotik</span>
+              <span class="chip">🔵 Uniseluler</span>
+              <span class="chip">🔵 0.2 – 10 μm</span>
+              <span class="chip">🔵 Ada di semua habitat</span>
+            </div>
+          </div>
+          <div class="mat-hero-right">
+            <div class="bacteria-animation-box">
+              <img class="mat-hero-img" src="asset/images/materi/Hero-Pengertian bakteri.png" alt="Ilustrasi Pengertian Bakteri" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-grid-card">
+            <div class="igc-icon"><img src="asset/images/materi/icon-Ukuran.png" alt="Ukuran" loading="lazy" decoding="async" /></div>
+            <h3>Ukuran</h3>
+            <p>Bakteri berukuran sangat kecil, umumnya <strong>0,2 – 10 mikrometer (μm)</strong>. Manusia tidak dapat
+              melihatnya dengan mata telanjang, diperlukan mikroskop.</p>
+          </div>
+          <div class="info-grid-card">
+            <div class="igc-icon"><img src="asset/images/materi/icon-Habitat.png" alt="Habitat" loading="lazy" decoding="async" /></div>
+            <h3>Habitat</h3>
+            <p>Bakteri ditemukan hampir di mana-mana: tanah, air, udara, kutub es, kawah gunung berapi, di dalam tubuh
+              makhluk hidup, bahkan di sumber air panas.</p>
+          </div>
+          <div class="info-grid-card">
+            <div class="igc-icon"><img src="asset/images/materi/icon-Sejaran.png" alt="Sejarah" loading="lazy" decoding="async" /></div>
+            <h3>Sejarah</h3>
+            <p>Pertama kali diamati oleh <strong>Antoni van Leeuwenhoek</strong> pada tahun 1676 menggunakan mikroskop
+              sederhana buatannya sendiri.</p>
+          </div>
+          <div class="info-grid-card">
+            <div class="igc-icon"><img src="asset/images/materi/icon-materi genetik.png" alt="Materi Genetik" loading="lazy" decoding="async" /></div>
+            <h3>Materi Genetik</h3>
+            <p>Bakteri memiliki DNA sirkuler yang terletak di <strong>nukleoid</strong> (bukan nukleus sejati). Beberapa
+              juga memiliki DNA kecil ekstra bernama plasmid.</p>
+          </div>
+        </div>
+        <div class="mat-image-card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--text)">🔬 Karakteristik Dinding Sel:
+            Pewarnaan Gram</h3>
+          <img src="asset/images/materi/pewarnaan-gram.svg" alt="Pewarnaan Gram"
+            onerror="this.parentElement.style.display='none'">
+          <div class="mat-image-caption">File sumber: <code>asset/images/materi/pewarnaan-gram.svg</code> &bull;
+            Membandingkan
+            dinding sel Gram-positif dan Gram-negatif.</div>
+        </div>
+        <div class="mat-nav-btns">
+          <button class="btn btn-outline" onclick="goHome()">← Beranda</button>
+          <button class="btn btn-primary" onclick="switchTab('features')">Lanjut: Ciri-Ciri →</button>
+        </div>
+      </div>
+
+      <!-- TAB: FEATURES -->
+      <div class="mat-content" id="mat-features">
+        <h2 class="section-title2">Ciri-Ciri Bakteri</h2>
+        <p class="section-desc">Klik setiap kartu untuk melihat penjelasan lengkap.</p>
+        <div class="feature-cards-grid" id="featureCardsGrid"></div>
+        <div class="mat-nav-btns">
+          <button class="btn btn-outline" onclick="switchTab('intro')">← Kembali</button>
+          <button class="btn btn-primary" onclick="switchTab('structure')">Lanjut: Struktur →</button>
+        </div>
+      </div>
+
+      <!-- TAB: STRUCTURE -->
+      <div class="mat-content" id="mat-structure">
+        <h2 class="section-title2">Struktur Sel Bakteri</h2>
+        <p class="section-desc">Klik bagian-bagian bakteri pada diagram untuk melihat fungsinya.</p>
+        <div class="structure-layout">
+          <div class="bacteria-diagram-wrap">
+            <div class="bacteria-diagram" id="bacteriaDiagram">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="bact-struct-svg">
+                <defs>
+                  <radialGradient id="cytoGlow" cx="45%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#e8fffb" />
+                    <stop offset="55%" stop-color="#b8f2ea" />
+                    <stop offset="100%" stop-color="#6ddad0" />
+                  </radialGradient>
+                  <linearGradient id="wallStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38efdf" />
+                    <stop offset="50%" stop-color="#0fb8b0" />
+                    <stop offset="100%" stop-color="#077e84" />
+                  </linearGradient>
+                  <radialGradient id="nuclGlow" cx="45%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#9beee5" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#48c9bd" stop-opacity="0.15" />
+                  </radialGradient>
+                  <radialGradient id="orbGold" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#ffe57f" />
+                    <stop offset="55%" stop-color="#f4b938" />
+                    <stop offset="100%" stop-color="#c67c08" />
+                  </radialGradient>
+                  <radialGradient id="orbTeal" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#4ff0e2" />
+                    <stop offset="55%" stop-color="#119c96" />
+                    <stop offset="100%" stop-color="#086468" />
+                  </radialGradient>
+                  <radialGradient id="orbMint" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#d4fff4" />
+                    <stop offset="55%" stop-color="#76d7c4" />
+                    <stop offset="100%" stop-color="#369b8a" />
+                  </radialGradient>
+                  <radialGradient id="orbCoral" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#ff8a80" />
+                    <stop offset="55%" stop-color="#e64a52" />
+                    <stop offset="100%" stop-color="#a31f2d" />
+                  </radialGradient>
+                  <radialGradient id="orbPurple" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#d291ff" />
+                    <stop offset="55%" stop-color="#8e44ad" />
+                    <stop offset="100%" stop-color="#581d78" />
+                  </radialGradient>
+                  <radialGradient id="orbNavy" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#4f86c6" />
+                    <stop offset="55%" stop-color="#1b4d89" />
+                    <stop offset="100%" stop-color="#0b284d" />
+                  </radialGradient>
+                  <linearGradient id="flagelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0b3a6e" />
+                    <stop offset="50%" stop-color="#2268ad" />
+                    <stop offset="100%" stop-color="#0d2f54" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#00e5d4" flood-opacity="0.45" />
+                  </filter>
+                  <filter id="orbShadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.45" />
+                  </filter>
+                </defs>
+                <path d="M84,138 Q52,114 30,128 Q12,140 6,120" fill="none" stroke="url(#flagelGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#orbShadow)" />
+                <path d="M84,138 Q52,114 30,128 Q12,140 6,120" fill="none" stroke="#85c1ff" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+                <path d="M84,158 Q50,176 26,164 Q8,154 2,175" fill="none" stroke="url(#flagelGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#orbShadow)" />
+                <path d="M84,158 Q50,176 26,164 Q8,154 2,175" fill="none" stroke="#85c1ff" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+                <line x1="316" y1="126" x2="372" y2="105" stroke="url(#orbGold)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+                <line x1="322" y1="150" x2="376" y2="155" stroke="url(#orbGold)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+                <line x1="314" y1="174" x2="366" y2="190" stroke="url(#orbGold)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+                <ellipse cx="200" cy="150" rx="142" ry="90" fill="none" stroke="url(#orbGold)" stroke-width="4" stroke-dasharray="10 6" stroke-linecap="round" filter="url(#orbShadow)" />
+                <ellipse cx="200" cy="150" rx="122" ry="72" fill="url(#cytoGlow)" stroke="url(#wallStroke)" stroke-width="6" filter="url(#softGlow)" />
+                <ellipse cx="200" cy="150" rx="115" ry="65" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.55" />
+                <path d="M105,128 Q145,92 225,94 Q275,96 296,120" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.42" />
+                <circle cx="200" cy="150" r="38" fill="url(#nuclGlow)" stroke="#ffffff" stroke-width="1" stroke-opacity="0.45" />
+                <circle cx="158" cy="136" r="6.5" fill="url(#orbCoral)" filter="url(#orbShadow)" />
+                <circle cx="176" cy="166" r="6" fill="url(#orbCoral)" filter="url(#orbShadow)" />
+                <circle cx="232" cy="133" r="6" fill="url(#orbCoral)" filter="url(#orbShadow)" />
+                <circle cx="244" cy="160" r="6.5" fill="url(#orbCoral)" filter="url(#orbShadow)" />
+                <circle cx="163" cy="165" r="4.8" fill="url(#orbCoral)" filter="url(#orbShadow)" />
+                <ellipse cx="230" cy="170" rx="17" ry="11" fill="none" stroke="url(#orbPurple)" stroke-width="3.5" filter="url(#orbShadow)" />
+                <g class="struct-hot" data-part="capsule" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="200" cy="60" r="14" fill="url(#orbGold)" stroke="#fff7d6" stroke-width="1.2" /><ellipse cx="196" cy="54" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.45" /><text x="200" y="64.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">1</text></g>
+                <g class="struct-hot" data-part="cellwall" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="315" cy="108" r="14" fill="url(#orbTeal)" stroke="#b2fff6" stroke-width="1.2" /><ellipse cx="311" cy="102" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.4" /><text x="315" y="112.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">2</text></g>
+                <g class="struct-hot" data-part="membrane" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="315" cy="192" r="14" fill="url(#orbTeal)" stroke="#b2fff6" stroke-width="1.2" /><ellipse cx="311" cy="186" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.4" /><text x="315" y="196.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">3</text></g>
+                <g class="struct-hot" data-part="cytoplasm" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="200" cy="240" r="14" fill="url(#orbMint)" stroke="#e6fff9" stroke-width="1.2" /><ellipse cx="196" cy="234" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.5" /><text x="200" y="244.5" text-anchor="middle" font-size="11" fill="#0d3b36" style="font-weight:800">4</text></g>
+                <g class="struct-hot" data-part="ribosome" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="150" cy="200" r="14" fill="url(#orbCoral)" stroke="#ffd6d6" stroke-width="1.2" /><ellipse cx="146" cy="194" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.4" /><text x="150" y="204.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">5</text></g>
+                <g class="struct-hot" data-part="dna" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="200" cy="144" r="14" fill="url(#orbTeal)" stroke="#b2fff6" stroke-width="1.2" /><ellipse cx="196" cy="138" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.4" /><text x="200" y="148.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">6</text></g>
+                <g class="struct-hot" data-part="plasmid" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="248" cy="175" r="14" fill="url(#orbPurple)" stroke="#f0d6ff" stroke-width="1.2" /><ellipse cx="244" cy="169" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.4" /><text x="248" y="179.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">7</text></g>
+                <g class="struct-hot" data-part="flagel" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="38" cy="144" r="14" fill="url(#orbNavy)" stroke="#b8dcff" stroke-width="1.2" /><ellipse cx="34" cy="138" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.4" /><text x="38" y="148.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">8</text></g>
+                <g class="struct-hot" data-part="pili" style="cursor:pointer" filter="url(#orbShadow)"><circle cx="380" cy="155" r="14" fill="url(#orbGold)" stroke="#fff7d6" stroke-width="1.2" /><ellipse cx="376" cy="149" rx="5.5" ry="2.8" fill="#ffffff" opacity="0.45" /><text x="380" y="159.5" text-anchor="middle" font-size="11" fill="#ffffff" style="font-weight:800">9</text></g>
+              </svg>
+            </div>
+            <div class="struct-hint">Klik angka pada diagram untuk melihat penjelasan</div>
+          </div>
+          <div class="struct-info-panel" id="structInfoPanel">
+            <div class="struct-placeholder">
+              <div class="struct-placeholder-icon"><img src="asset/images/landing/Icon-Junior Microscopist.png" alt="Struktur Sel Bakteri" loading="lazy" decoding="async" /></div>
+              <p>Pilih bagian bakteri pada diagram di samping untuk melihat fungsinya.</p>
+            </div>
+          </div>
+        </div>
+        <div class="struct-legend">
+          <div class="legend-item struct-hot" data-part="capsule"><span class="legend-dot"
+              style="background:#e9c46a"></span>1 Kapsul</div>
+          <div class="legend-item struct-hot" data-part="cellwall"><span class="legend-dot"
+              style="background:#2a9d8f"></span>2 Dinding Sel</div>
+          <div class="legend-item struct-hot" data-part="membrane"><span class="legend-dot"
+              style="background:#2a9d8f"></span>3 Membran Plasma</div>
+          <div class="legend-item struct-hot" data-part="cytoplasm"><span class="legend-dot"
+              style="background:#a8e6cf"></span>4 Sitoplasma</div>
+          <div class="legend-item struct-hot" data-part="ribosome"><span class="legend-dot"
+              style="background:#e76f51"></span>5 Ribosom</div>
+          <div class="legend-item struct-hot" data-part="dna"><span class="legend-dot"
+              style="background:#2a9d8f"></span>6 DNA/Nukleoid</div>
+          <div class="legend-item struct-hot" data-part="plasmid"><span class="legend-dot"
+              style="background:#9b59b6"></span>7 Plasmid</div>
+          <div class="legend-item struct-hot" data-part="flagel"><span class="legend-dot"
+              style="background:#264653"></span>8 Flagel</div>
+          <div class="legend-item struct-hot" data-part="pili"><span class="legend-dot"
+              style="background:#e9c46a"></span>9 Pili/Fimbriae</div>
+        </div>
+        <div class="mat-image-card">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:10px;color:var(--text)">🖼️ Diagram Anatomi Sel
+            Bakteri (Gambar Referensi)</h3>
+          <img src="asset/images/materi/struktur-sel-bakteri.svg" alt="Diagram Anatomi Sel Bakteri"
+            onerror="this.parentElement.style.display='none'">
+          <div class="mat-image-caption">File sumber: <code>asset/images/materi/struktur-sel-bakteri.svg</code> &bull;
+            Anda
+            dapat mengganti gambar ini dengan foto mikrograf atau diagram Anda sendiri.</div>
+        </div>
+        <div class="mat-nav-btns">
+          <button class="btn btn-outline" onclick="switchTab('features')">← Kembali</button>
+          <button class="btn btn-primary" onclick="switchTab('shapes')">Lanjut: Bentuk →</button>
+        </div>
+      </div>
+
+      <!-- TAB: SHAPES -->
+      <div class="mat-content" id="mat-shapes">
+        <h2 class="section-title2">🔶 Bentuk-Bentuk Bakteri</h2>
+        <p class="section-desc">Pilih bentuk bakteri untuk melihat detail dan contohnya.</p>
+        <div class="shapes-grid" id="shapesGrid"></div>
+        <div class="mat-nav-btns">
+          <button class="btn btn-outline" onclick="switchTab('structure')">← Kembali</button>
+          <button class="btn btn-primary" onclick="switchTab('benefits')">Lanjut: Manfaat →</button>
+        </div>
+      </div>
+
+      <!-- TAB: BENEFITS -->
+      <div class="mat-content" id="mat-benefits">
+        <h2 class="section-title2">Bakteri Menguntungkan & Merugikan</h2>
+        <p class="section-desc">Seret bakteri ke kategori yang sesuai! Drag & Drop untuk menguji pemahamanmu.</p>
+        <div class="dnd-container">
+          <div class="dnd-bacteria-pool" id="dndPool">
+            <h3>Bakteri</h3>
+            <p class="dnd-instruction">Seret ke kategori yang tepat</p>
+            <div class="dnd-items" id="dndItems"></div>
+          </div>
+          <div class="dnd-categories">
+            <div class="dnd-zone beneficial" id="zoneBeneficial" ondragover="allowDrop(event)"
+              ondrop="dropBacteria(event,'beneficial')">
+              <div class="zone-header"><span class="zone-icon">✅</span>
+                <h3>Bakteri Menguntungkan</h3>
+              </div>
+              <div class="zone-items" id="beneficialItems"></div>
+            </div>
+            <div class="dnd-zone harmful" id="zoneHarmful" ondragover="allowDrop(event)"
+              ondrop="dropBacteria(event,'harmful')">
+              <div class="zone-header"><span class="zone-icon">⚠️</span>
+                <h3>Bakteri Merugikan</h3>
+              </div>
+              <div class="zone-items" id="harmfulItems"></div>
+            </div>
+          </div>
+        </div>
+        <div id="dndFeedback" class="dnd-feedback"></div>
+        <div class="mat-nav-btns">
+          <button class="btn btn-outline" onclick="switchTab('shapes')">← Kembali</button>
+          <button class="btn btn-primary" onclick="switchTab('videos')">Lanjut: Video Materi →</button>
+        </div>
+      </div>
+
+      <!-- TAB: VIDEOS -->
+      <div class="mat-content" id="mat-videos">
+        <h2 class="section-title2">🎬 Video Materi Pembelajaran Bakteri</h2>
+        <p class="section-desc">Simak video dan playlist pembelajaran berikut untuk memperdalam pemahamanmu tentang dunia bakteri.</p>
+
+        <div class="video-cards-grid">
+          <!-- Video 1 -->
+          <article class="video-card">
+            <div class="video-frame-wrap" role="button" tabindex="0" aria-label="Putar video BIOLOGI Kelas 10 - Bakteri (PART 1) | GIA Academy"
+              onclick="playVideoCard(this, 'https://www.youtube.com/embed/ZysZy1OfGII?autoplay=1', 'https://youtu.be/ZysZy1OfGII?si=BiEWGcaazSYX9NIV')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+              <img src="asset/images/materi/video-1.jpg" alt="Thumbnail BIOLOGI Kelas 10 - Bakteri (PART 1) | GIA Academy" class="video-thumb-img" />
+              <div class="video-play-overlay">
+                <span class="video-play-btn" aria-hidden="true">▶</span>
+              </div>
+              <span class="video-channel-pill">GIA Academy</span>
+            </div>
+            <div class="video-card-body">
+              <span class="video-badge">🎬 Video Materi 1</span>
+              <h3>BIOLOGI Kelas 10 - Bakteri (PART 1) | GIA Academy</h3>
+              <p>Pembahasan konsep dasar bakteri, ciri-ciri umum, struktur sel prokariotik, dan klasifikasi bakteri untuk SMA/MA Kelas X.</p>
+              <a href="https://youtu.be/ZysZy1OfGII?si=BiEWGcaazSYX9NIV" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm video-ext-link">▶️ Tonton di YouTube ↗</a>
+            </div>
+          </article>
+
+          <!-- Video 2 (Playlist) -->
+          <article class="video-card">
+            <div class="video-frame-wrap" role="button" tabindex="0" aria-label="Putar Playlist Biologi Kelas 10 SMA - Channel Biologi Asik"
+              onclick="playVideoCard(this, 'https://www.youtube.com/embed/videoseries?list=PLcrnd2VFAisKn7M-ydL3rDAPuvyIfu9J-&amp;autoplay=1', 'https://youtube.com/playlist?list=PLcrnd2VFAisKn7M-ydL3rDAPuvyIfu9J-&amp;si=-Ua4fLhDohEp8sCc')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+              <img src="asset/images/materi/video-2.jpg" alt="Thumbnail Playlist Biologi Kelas 10 SMA" class="video-thumb-img" />
+              <div class="video-play-overlay">
+                <span class="video-play-btn" aria-hidden="true">▶</span>
+              </div>
+              <span class="video-channel-pill">Channel Biologi Asik • Playlist</span>
+            </div>
+            <div class="video-card-body">
+              <span class="video-badge">📑 Playlist Materi</span>
+              <h3>Biologi Kelas 10 SMA — Seri Pembelajaran Lengkap</h3>
+              <p>Kumpulan video pembelajaran terstruktur untuk memahami materi Biologi Kelas 10 SMA secara mendalam dan bertahap.</p>
+              <a href="https://youtube.com/playlist?list=PLcrnd2VFAisKn7M-ydL3rDAPuvyIfu9J-&amp;si=-Ua4fLhDohEp8sCc" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm video-ext-link">📑 Buka Playlist di YouTube ↗</a>
+            </div>
+          </article>
+
+          <!-- Video 3 -->
+          <article class="video-card">
+            <div class="video-frame-wrap" role="button" tabindex="0" aria-label="Putar video Bakteri vs. Virus: Mana yang Lebih Mematikan? - Kok Bisa?"
+              onclick="playVideoCard(this, 'https://www.youtube.com/embed/XhBhzDWtjSg?autoplay=1', 'https://youtu.be/XhBhzDWtjSg?si=ZWVyZ-fhk-VpaC5z')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+              <img src="asset/images/materi/video-3.jpg" alt="Thumbnail Bakteri vs. Virus: Mana yang Lebih Mematikan?" class="video-thumb-img" />
+              <div class="video-play-overlay">
+                <span class="video-play-btn" aria-hidden="true">▶</span>
+              </div>
+              <span class="video-channel-pill">Kok Bisa?</span>
+            </div>
+            <div class="video-card-body">
+              <span class="video-badge">🎬 Video Materi 2</span>
+              <h3>Bakteri vs. Virus: Mana yang Lebih Mematikan?</h3>
+              <p>Eksplorasi ilmiah yang membandingkan karakteristik bakteri dan virus, cara menginfeksi, serta dampaknya bagi kehidupan manusia.</p>
+              <a href="https://youtu.be/XhBhzDWtjSg?si=ZWVyZ-fhk-VpaC5z" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm video-ext-link">▶️ Tonton di YouTube ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="mat-nav-btns">
+          <button class="btn btn-outline" onclick="switchTab('benefits')">← Kembali</button>
+          <button class="btn btn-primary" onclick="navigateTo('types')">Jenis Bakteri →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: TYPES ========== -->
+    <section class="page" id="page-types">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Jenis-Jenis Bakteri</h1>
+        <p class="page-desc">Eksplorasi berbagai jenis bakteri berdasarkan bentuk dan karakteristiknya.</p>
+      </div>
+      <div class="types-tabs">
+        <button class="type-tab active" data-type="coccus"><img class="type-tab-icon" src="asset/Icon-Coccus.png" alt="" /> Coccus</button>
+        <button class="type-tab" data-type="bacillus"><img class="type-tab-icon" src="asset/ icon-Bacillus.png" alt="" /> Bacillus</button>
+        <button class="type-tab" data-type="spirillum"><img class="type-tab-icon" src="asset/ icon-Spirillum.png" alt="" /> Spirillum</button>
+        <button class="type-tab" data-type="vibrio"><img class="type-tab-icon" src="asset/icon-Vibrio.png" alt="" /> Vibrio</button>
+      </div>
+      <div class="type-content" id="typeContent"></div>
+      <div class="bacteria-gallery" id="bacteriaGallery"></div>
+    </section>
+
+    <!-- ========== PAGE: MICROSCOPE ========== -->
+    <section class="page" id="page-microscope">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Laboratorium Mikroskop Virtual</h1>
+        <p class="page-desc">Pilih preparat, atur lensa, zoom, dan fokus untuk mengamati bakteri secara virtual.</p>
+      </div>
+      <div class="lab-layout">
+        <!-- Left: Microscope -->
+        <div class="lab-left">
+          <div class="microscope-container">
+            <div class="microscope-visual">
+              <svg viewBox="0 0 280 450" class="micro-svg" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="140" cy="420" rx="80" ry="18" fill="#1a2744" class="micro-part" />
+                <rect x="120" y="310" width="40" height="115" rx="8" fill="#1e3a5f" class="micro-part" />
+                <rect x="128" y="150" width="28" height="175" rx="7" fill="#1e3a5f" class="micro-part" />
+                <ellipse cx="170" cy="340" rx="16" ry="24" fill="#2a9d8f" class="micro-part micro-hot" data-part="focus"
+                  style="cursor:pointer" />
+                <ellipse cx="170" cy="340" rx="11" ry="18" fill="#1a7a6e" />
+                <ellipse cx="170" cy="380" rx="12" ry="17" fill="#2a9d8f" class="micro-part micro-hot" data-part="focus"
+                  style="cursor:pointer" />
+                <ellipse cx="170" cy="380" rx="8" ry="12" fill="#1a7a6e" />
+                <rect x="85" y="245" width="110" height="12" rx="5" fill="#1e3a5f" class="micro-part micro-hot"
+                  data-part="stage" style="cursor:pointer" />
+                <rect x="120" y="238" width="40" height="7" rx="3" fill="#2a9d8f" class="micro-part micro-hot"
+                  data-part="clip" style="cursor:pointer" />
+                <rect x="127" y="257" width="26" height="20" rx="5" fill="#2a9d8f" class="micro-part micro-hot"
+                  data-part="condenser" style="cursor:pointer" />
+                <rect x="131" y="275" width="18" height="8" rx="3" fill="#0f3460" class="micro-part micro-hot"
+                  data-part="diaphragm" style="cursor:pointer" />
+                <polygon points="135,257 145,257 152,280 128,280" fill="#e9c46a" opacity="0.18" />
+                <ellipse cx="140" cy="215" rx="24" ry="13" fill="#0f3460" class="micro-part micro-hot"
+                  data-part="revolving" style="cursor:pointer" />
+                <rect x="136" y="222" width="8" height="42" rx="4" fill="#e9c46a" class="micro-part micro-hot"
+                  data-part="objective" style="cursor:pointer" />
+                <rect x="150" y="224" width="7" height="32" rx="3.5" fill="#e9c46a" class="micro-part micro-hot"
+                  data-part="objective" style="cursor:pointer" />
+                <rect x="124" y="224" width="7" height="28" rx="3.5" fill="#e9c46a" class="micro-part micro-hot"
+                  data-part="objective" style="cursor:pointer" />
+                <rect x="130" y="95" width="20" height="65" rx="6" fill="#264653" />
+                <ellipse cx="140" cy="90" rx="38" ry="22" fill="#1e3a5f" />
+                <rect x="132" y="45" width="16" height="47" rx="7" fill="#0a1628" class="micro-part micro-hot"
+                  data-part="eyepiece" style="cursor:pointer" />
+                <ellipse cx="140" cy="45" rx="12" ry="7" fill="#0f2038" class="micro-part micro-hot"
+                  data-part="eyepiece" style="cursor:pointer" />
+                <ellipse cx="140" cy="45" rx="8" ry="5" fill="#1a3a5c" />
+                <ellipse cx="140" cy="45" rx="5" ry="3" fill="#0d8577" opacity="0.6" />
+              </svg>
+              <div class="micro-labels">
+                <div class="micro-label" style="top:5%;left:62%;" data-part="eyepiece">Lensa Okuler</div>
+                <div class="micro-label" style="top:40%;left:62%;" data-part="revolving">Revolver</div>
+                <div class="micro-label" style="top:48%;left:62%;" data-part="objective">Lensa Objektif</div>
+                <div class="micro-label" style="top:55%;left:62%;" data-part="stage">Meja Preparat</div>
+                <div class="micro-label" style="top:62%;left:62%;" data-part="condenser">Kondensor</div>
+                <div class="micro-label" style="top:70%;left:62%;" data-part="diaphragm">Diafragma</div>
+              </div>
+            </div>
+          </div>
+          <div class="micro-part-info" id="microPartInfo">
+            <div class="mpi-placeholder">Klik bagian mikroskop untuk info</div>
+          </div>
+        </div>
+
+        <!-- Center: Viewport -->
+        <div class="lab-center">
+          <div class="observation-viewport">
+            <div class="viewport-ring">
+              <div class="viewport-inner" id="viewportInner">
+                <canvas id="microscopyCanvas" width="400" height="400"></canvas>
+                <div class="viewport-crosshair"></div>
+              </div>
+            </div>
+            <div class="viewport-label">Area Pengamatan</div>
+          </div>
+          <div class="obs-info-bar" id="obsInfoBar">
+            <span>Preparat: <b id="obsSpecimen">-</b></span>
+            <span>Lensa: <b id="obsLens">4×</b></span>
+            <span>Pembesaran: <b id="obsMag">40×</b></span>
+          </div>
+          <div class="obs-description" id="obsDescription">
+            <p>Pilih preparat dan atur parameter untuk mulai pengamatan.</p>
+          </div>
+          <button class="btn btn-primary" id="identifyBtn" onclick="showIdentification()"
+            style="display:none;margin-top:16px">🔎 Identifikasi Bakteri</button>
+          <div class="identification-quiz" id="identificationQuiz" style="display:none">
+            <h3>🧐 Berdasarkan pengamatanmu, bakteri apakah yang sedang kamu amati?</h3>
+            <div class="id-options" id="idOptions"></div>
+            <div class="id-feedback" id="idFeedback"></div>
+          </div>
+        </div>
+
+        <!-- Right: Controls -->
+        <div class="lab-right">
+          <div class="control-section">
+            <h3 class="ctrl-title">🧫 Pilih Preparat</h3>
+            <div class="specimen-grid" id="specimenGrid"></div>
+          </div>
+          <div class="control-section">
+            <h3 class="ctrl-title">🔭 Lensa Objektif</h3>
+            <div class="lens-buttons" id="lensButtons">
+              <button class="lens-btn active" data-mag="4">4× <small>Scanning</small></button>
+              <button class="lens-btn" data-mag="10">10× <small>Low Power</small></button>
+              <button class="lens-btn" data-mag="40">40× <small>High Power</small></button>
+              <button class="lens-btn" data-mag="100">100× <small>Oil Immersion</small></button>
+            </div>
+            <div class="magnification-info" id="magnificationInfo">Total Pembesaran: <strong id="totalMag">40×</strong>
+              (Okuler 10× × Objektif 4×)</div>
+          </div>
+          <div class="control-section">
+            <h3 class="ctrl-title">🔍 Zoom</h3>
+            <div class="slider-wrap">
+              <span class="slider-label-l">0%</span>
+              <input type="range" id="zoomSlider" class="custom-slider" min="0" max="100" value="50" />
+              <span class="slider-label-r">100%</span>
+            </div>
+            <div class="slider-value">Zoom: <span id="zoomValue">50</span>%</div>
+          </div>
+          <div class="control-section">
+            <h3 class="ctrl-title">🎯 Fokus</h3>
+            <div class="slider-wrap">
+              <span class="slider-label-l">Blur</span>
+              <input type="range" id="focusSlider" class="custom-slider focus-slider" min="0" max="100" value="50" />
+              <span class="slider-label-r">Blur</span>
+            </div>
+            <div class="focus-indicator" id="focusIndicator">
+              <span id="focusIcon">🔴</span>
+              <span id="focusText">Atur fokus menggunakan slider</span>
+            </div>
+          </div>
+          <div class="control-section">
+            <h3 class="ctrl-title">💡 Pencahayaan</h3>
+            <div class="slider-wrap">
+              <span class="slider-label-l">🌑</span>
+              <input type="range" id="lightSlider" class="custom-slider" min="0" max="100" value="70" />
+              <span class="slider-label-r">☀️</span>
+            </div>
+          </div>
+          <div class="control-section">
+            <button class="btn btn-outline" onclick="resetMicroscope()" style="width:100%">🔄 Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: EXPERIMENT ========== -->
+    <section class="page" id="page-experiment">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Eksperimen Virtual</h1>
+        <p class="page-desc">Lakukan pengamatan terstruktur dan catat hasil pengamatanmu.</p>
+      </div>
+      <div class="experiment-mission">
+        <div class="mission-icon">🎯</div>
+        <div class="mission-text">
+          <h3>Misi Eksperimen</h3>
+          <p>Amati beberapa preparat bakteri dan tentukan bentuk serta jenis bakterinya. Catat hasil pengamatanmu pada
+            tabel di bawah!</p>
+        </div>
+      </div>
+      <div class="experiment-workspace">
+        <div class="exp-mini-lab">
+          <h3>Mini Lab</h3>
+          <div class="exp-specimen-select">
+            <label>Pilih preparat:</label>
+            <select id="expSpecimen" onchange="updateExpLab()">
+              <option value="">-- Pilih --</option>
+              <option value="ecoli">Escherichia coli</option>
+              <option value="staph">Staphylococcus aureus</option>
+              <option value="strep">Streptococcus</option>
+              <option value="bacillus">Bacillus subtilis</option>
+              <option value="vibrio">Vibrio cholerae</option>
+              <option value="spirillum">Spirillum</option>
+            </select>
+          </div>
+          <div class="exp-lens-select">
+            <label>Pilih lensa:</label>
+            <select id="expLens" onchange="updateExpLab()">
+              <option value="4">4× Scanning</option>
+              <option value="10">10× Low Power</option>
+              <option value="40" selected>40× High Power</option>
+              <option value="100">100× Oil Immersion</option>
+            </select>
+          </div>
+          <div class="exp-mini-viewport">
+            <canvas id="expCanvas" width="200" height="200"></canvas>
+          </div>
+        </div>
+        <div class="exp-record-form">
+          <h3>📋 Formulir Pengamatan</h3>
+          <div class="record-form-grid">
+            <div class="form-group"><label>Nama Preparat</label><input type="text" id="recSpecimen"
+                placeholder="Nama bakteri..." /></div>
+            <div class="form-group"><label>Lensa Objektif</label><input type="text" id="recLens"
+                placeholder="Mis: 40×" /></div>
+            <div class="form-group"><label>Pembesaran Total</label><input type="text" id="recMag"
+                placeholder="Mis: 400×" /></div>
+            <div class="form-group"><label>Bentuk Bakteri</label>
+              <select id="recShape">
+                <option value="">Pilih bentuk</option>
+                <option>Coccus (bulat)</option>
+                <option>Bacillus (batang)</option>
+                <option>Spirillum (spiral)</option>
+                <option>Vibrio (koma)</option>
+              </select>
+            </div>
+            <div class="form-group full-width"><label>Hasil Identifikasi & Catatan</label><textarea id="recNotes"
+                placeholder="Tuliskan hasil pengamatanmu..."></textarea></div>
+          </div>
+          <button class="btn btn-primary" onclick="addObservation()">➕ Tambah ke Tabel</button>
+        </div>
+      </div>
+      <div class="obs-table-wrap">
+        <h3>📊 Tabel Hasil Pengamatan</h3>
+        <table class="obs-table" id="obsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Preparat</th>
+              <th>Lensa</th>
+              <th>Pembesaran</th>
+              <th>Bentuk</th>
+              <th>Hasil Identifikasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="obsTableBody">
+            <tr class="empty-row">
+              <td colspan="7">Belum ada data. Tambahkan hasil pengamatan di atas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mat-nav-btns">
+        <button class="btn btn-outline" onclick="goHome()">← Beranda</button>
+        <button class="btn btn-primary" onclick="navigateTo('quiz')">📝 Lanjut ke Kuis →</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: QUIZ ========== -->
+    <section class="page" id="page-quiz">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Kuis Interaktif</h1>
+        <p class="page-desc">Uji pemahamanmu dengan berbagai jenis soal interaktif.</p>
+      </div>
+      <div id="quizIntro">
+        <div class="quiz-type-select">
+          <h2>Pilih Jenis Kuis</h2>
+          <div class="quiz-type-cards">
+            <div class="quiz-type-card" onclick="startQuiz('pg')">
+              <div class="qtc-icon">📋</div>
+              <h3>Pilihan Ganda</h3>
+              <p>10 soal pilihan ganda tentang bakteri dan mikroskop</p><button
+                class="btn btn-primary btn-sm">Mulai</button>
+            </div>
+            <div class="quiz-type-card" onclick="startQuiz('tf')">
+              <div class="qtc-icon">✅</div>
+              <h3>True / False</h3>
+              <p>8 soal benar/salah tentang ciri dan struktur bakteri</p><button
+                class="btn btn-primary btn-sm">Mulai</button>
+            </div>
+            <div class="quiz-type-card" onclick="startQuiz('img')">
+              <div class="qtc-icon">🔬</div>
+              <h3>Identifikasi Gambar</h3>
+              <p>Identifikasi bentuk bakteri dari deskripsi visual</p><button
+                class="btn btn-primary btn-sm">Mulai</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="quizArea" style="display:none">
+        <div class="quiz-header-bar">
+          <div class="quiz-progress-info">
+            <span>Soal <b id="qNum">1</b> / <b id="qTotal">10</b></span>
+            <div class="progress-bar-outer" style="width:200px">
+              <div class="progress-bar-inner" id="qProgressBar"></div>
+            </div>
+          </div>
+          <div class="quiz-score-display">Skor: <b id="liveScore">0</b></div>
+        </div>
+        <div class="question-card" id="questionCard">
+          <div class="question-text" id="questionText"></div>
+          <div class="question-options" id="questionOptions"></div>
+          <div class="question-feedback" id="questionFeedback" style="display:none"></div>
+          <button class="btn btn-primary" id="nextQBtn" style="display:none" onclick="nextQuestion()">Lanjut →</button>
+        </div>
+      </div>
+      <div id="quizResult" style="display:none">
+        <div class="result-card">
+          <div class="result-icon" id="resultIcon">🏆</div>
+          <h2 id="resultTitle">Hasil Belajar</h2>
+          <div class="result-score-big" id="resultScore"></div>
+          <div class="result-category" id="resultCategory"></div>
+          <div class="result-recommendations" id="resultRecommendations"></div>
+          <div class="result-btns">
+            <button class="btn btn-outline" onclick="retryQuiz()">🔄 Coba Lagi</button>
+            <button class="btn btn-primary" onclick="navigateTo('evaluation')">📊 Lihat Evaluasi →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: EVALUATION ========== -->
+    <section class="page" id="page-evaluation">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Evaluasi Pembelajaran</h1>
+        <p class="page-desc">Ringkasan progres dan pencapaian belajarmu.</p>
+      </div>
+      <div class="eval-dashboard">
+        <div class="eval-score-card">
+          <div class="esc-label">Skor Kuis Terakhir</div>
+          <div class="esc-value" id="evalScore">–</div>
+          <div class="esc-category" id="evalCategory">–</div>
+        </div>
+        <div class="eval-progress-card">
+          <div class="epc-label">Progress Materi</div>
+          <div class="epc-chart">
+            <div class="circular-progress" id="circularProgress">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#e0e0e0" stroke-width="10" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#2a9d8f" stroke-width="10" stroke-dasharray="251.2"
+                  stroke-dashoffset="251.2" id="progressCircle" transform="rotate(-90 50 50)" />
+              </svg>
+              <div class="cp-text" id="cpText">0%</div>
+            </div>
+          </div>
+        </div>
+        <div class="eval-badges-card">
+          <div class="ebc-label">Badge Diraih</div>
+          <div class="eval-badges" id="evalBadges"></div>
+        </div>
+      </div>
+      <div class="eval-objectives">
+        <h3>📋 Tujuan Pembelajaran Tercapai</h3>
+        <div id="evalObjectives"></div>
+      </div>
+      <div class="eval-recommendations" id="evalRecommendations" style="display:none">
+        <h3>💡 Rekomendasi Belajar</h3>
+        <div id="evalRecList"></div>
+      </div>
+      <div class="mat-nav-btns">
+        <button class="btn btn-outline" onclick="goHome()">← Beranda</button>
+        <button class="btn btn-primary" onclick="navigateTo('quiz')">🔄 Ulangi Kuis</button>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: REFERENCES ========== -->
+    <section class="page" id="page-references">
+      <div class="page-header">
+        <button type="button" class="back-btn" onclick="goHome()" aria-label="Kembali ke beranda">← Beranda</button>
+        <h1 class="page-title">Profil & Referensi</h1>
+        <p class="page-desc">Sumber materi dan referensi ilmiah yang digunakan dalam multimedia ini.</p>
+      </div>
+      <div class="ref-section">
+        <h2>📚 Buku Teks</h2>
+        <div class="ref-cards">
+          <div class="ref-card">
+            <div class="ref-icon">📗</div>
+            <div class="ref-body">
+              <h4>Biologi untuk SMA/MA Kelas X</h4>
+              <p>Campbell, N.A., Reece, J.B., Urry, L.A. (2008). <em>Biology</em>. 8th Edition. Pearson Benjamin
+                Cummings.</p>
+            </div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-icon">📘</div>
+            <div class="ref-body">
+              <h4>Mikrobiologi Dasar</h4>
+              <p>Tortora, G.J., Funke, B.R., Case, C.L. (2019). <em>Microbiology: An Introduction</em>. 13th Edition.
+                Pearson.</p>
+            </div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-icon">📙</div>
+            <div class="ref-body">
+              <h4>Biologi Kurikulum Merdeka</h4>
+              <p>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (2022). <em>Buku Siswa Biologi SMA/MA Kelas
+                  X</em>. Pusat Kurikulum dan Perbukuan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ref-section">
+        <h2>🌐 Sumber Digital</h2>
+        <div class="ref-cards">
+          <div class="ref-card">
+            <div class="ref-icon">🌍</div>
+            <div class="ref-body">
+              <h4>National Center for Biotechnology Information (NCBI)</h4>
+              <p>Database ilmiah untuk informasi genetika dan mikrobiologi. <em>ncbi.nlm.nih.gov</em></p>
+            </div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-icon">🔬</div>
+            <div class="ref-body">
+              <h4>American Society for Microbiology</h4>
+              <p>Sumber terpercaya untuk informasi mikrobiologi dan penelitian terkini. <em>asm.org</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ref-section">
+        <h2>ℹ️ Tentang Multimedia Ini</h2>
+        <div class="about-card">
+          <div class="about-icon">🔬</div>
+          <div class="about-body">
+            <h3>Dunia Bakteri – Multimedia Pembelajaran Interaktif</h3>
+            <p><strong>Mata Pelajaran:</strong> Biologi</p>
+            <p><strong>Jenjang:</strong> SMA/MA Kelas X</p>
+            <p><strong>Topik:</strong> Mengenal, Mengamati, dan Mengidentifikasi Bakteri</p>
+            <p><strong>Fitur Utama:</strong> Simulasi Mikroskop Virtual, Kuis Interaktif, Drag & Drop, Diagram
+              Interaktif</p>
+            <div class="disclaimer"><strong>⚠️ Catatan Penting:</strong> Visualisasi bakteri dalam simulasi mikroskop
+              ini merupakan representasi pembelajaran yang disederhanakan, bukan citra mikroskopis laboratorium asli.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <h2>👤 Profil Pengembang</h2>
+        <div class="profile-bars-list">
+          <!-- Profil 1 -->
+          <article class="profile-bar-card">
+            <div class="profile-photo-box">
+              <img src="asset/images/profil-avatar.png" alt="Foto Profil Muhammad Maulidun Mufid"
+                class="profile-avatar-img" loading="lazy" />
+            </div>
+            <div class="profile-details-grid">
+              <div class="pd-row"><span class="pd-label">Nama</span><span class="pd-sep">:</span><span
+                  class="pd-val pd-name">Muhammad Maulidun Mufid</span></div>
+              <div class="pd-row"><span class="pd-label">NIM</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104014</span></div>
+              <div class="pd-row"><span class="pd-label">Kelas</span><span class="pd-sep">:</span><span
+                  class="pd-val">2025A</span></div>
+              <div class="pd-row"><span class="pd-label">Program Studi</span><span class="pd-sep">:</span><span
+                  class="pd-val">S1 Teknologi Pendidikan</span></div>
+              <div class="pd-row"><span class="pd-label">Institusi</span><span class="pd-sep">:</span><span
+                  class="pd-val">PSDKU Kampus 5 Magetan, Universitas Negeri Surabaya (UNESA)</span></div>
+              <div class="pd-row"><span class="pd-label">Alamat</span><span class="pd-sep">:</span><span
+                  class="pd-val">Magetan Regency</span></div>
+              <div class="pd-row"><span class="pd-label">Email</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104014@mhs.unesa.ac.id</span></div>
+              <div class="pd-row"><span class="pd-label">WhatsApp</span><span class="pd-sep">:</span><span
+                  class="pd-val">085730289573</span></div>
+            </div>
+          </article>
+
+          <!-- Profil 2 -->
+          <article class="profile-bar-card">
+            <div class="profile-photo-box">
+              <img src="asset/images/profil-avatar.png" alt="Foto Profil Nuridha Fatta Azahra"
+                class="profile-avatar-img" loading="lazy" />
+            </div>
+            <div class="profile-details-grid">
+              <div class="pd-row"><span class="pd-label">Nama</span><span class="pd-sep">:</span><span
+                  class="pd-val pd-name">Nuridha Fatta Azahra</span></div>
+              <div class="pd-row"><span class="pd-label">NIM</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104003</span></div>
+              <div class="pd-row"><span class="pd-label">Kelas</span><span class="pd-sep">:</span><span
+                  class="pd-val">2025A</span></div>
+              <div class="pd-row"><span class="pd-label">Program Studi</span><span class="pd-sep">:</span><span
+                  class="pd-val">S1 Teknologi Pendidikan</span></div>
+              <div class="pd-row"><span class="pd-label">Institusi</span><span class="pd-sep">:</span><span
+                  class="pd-val">PSDKU Kampus 5 Magetan, Universitas Negeri Surabaya (UNESA)</span></div>
+              <div class="pd-row"><span class="pd-label">Alamat</span><span class="pd-sep">:</span><span
+                  class="pd-val">Desa Pelem, Kec Karangrejo, Kab Magetan</span></div>
+              <div class="pd-row"><span class="pd-label">Email</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104003@mhs.unesa.ac.id</span></div>
+              <div class="pd-row"><span class="pd-label">WhatsApp</span><span class="pd-sep">:</span><span
+                  class="pd-val">087856229621</span></div>
+            </div>
+          </article>
+
+          <!-- Profil 3 -->
+          <article class="profile-bar-card">
+            <div class="profile-photo-box">
+              <img src="asset/images/profil-avatar.png" alt="Foto Profil Masayudia Anisa Triyanti"
+                class="profile-avatar-img" loading="lazy" />
+            </div>
+            <div class="profile-details-grid">
+              <div class="pd-row"><span class="pd-label">Nama</span><span class="pd-sep">:</span><span
+                  class="pd-val pd-name">Masayudia Anisa Triyanti</span></div>
+              <div class="pd-row"><span class="pd-label">NIM</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104038</span></div>
+              <div class="pd-row"><span class="pd-label">Kelas</span><span class="pd-sep">:</span><span
+                  class="pd-val">2025A</span></div>
+              <div class="pd-row"><span class="pd-label">Program Studi</span><span class="pd-sep">:</span><span
+                  class="pd-val">S1 Teknologi Pendidikan</span></div>
+              <div class="pd-row"><span class="pd-label">Institusi</span><span class="pd-sep">:</span><span
+                  class="pd-val">PSDKU Kampus 5 Magetan, Universitas Negeri Surabaya (UNESA)</span></div>
+              <div class="pd-row"><span class="pd-label">Alamat</span><span class="pd-sep">:</span><span
+                  class="pd-val">Desa Tulung Kec. Saradan Kab. madiun</span></div>
+              <div class="pd-row"><span class="pd-label">Email</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104038@mhs.unesa.ac.id</span></div>
+              <div class="pd-row"><span class="pd-label">WhatsApp</span><span class="pd-sep">:</span><span
+                  class="pd-val">082334399653</span></div>
+            </div>
+          </article>
+
+          <!-- Profil 4 -->
+          <article class="profile-bar-card">
+            <div class="profile-photo-box">
+              <img src="asset/images/profil-avatar.png" alt="Foto Profil Adinda Pradesti" class="profile-avatar-img"
+                loading="lazy" />
+            </div>
+            <div class="profile-details-grid">
+              <div class="pd-row"><span class="pd-label">Nama</span><span class="pd-sep">:</span><span
+                  class="pd-val pd-name">Adinda Pradesti</span></div>
+              <div class="pd-row"><span class="pd-label">NIM</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104011</span></div>
+              <div class="pd-row"><span class="pd-label">Kelas</span><span class="pd-sep">:</span><span
+                  class="pd-val">2025A</span></div>
+              <div class="pd-row"><span class="pd-label">Program Studi</span><span class="pd-sep">:</span><span
+                  class="pd-val">S1 Teknologi Pendidikan</span></div>
+              <div class="pd-row"><span class="pd-label">Institusi</span><span class="pd-sep">:</span><span
+                  class="pd-val">PSDKU Kampus 5 Magetan, Universitas Negeri Surabaya (UNESA)</span></div>
+              <div class="pd-row"><span class="pd-label">Alamat</span><span class="pd-sep">:</span><span
+                  class="pd-val">Desa Grudo Kec. Ngawi Kab. Ngawi</span></div>
+              <div class="pd-row"><span class="pd-label">Email</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104011@mhs.unesa.ac.id</span></div>
+              <div class="pd-row"><span class="pd-label">WhatsApp</span><span class="pd-sep">:</span><span
+                  class="pd-val">082227049695</span></div>
+            </div>
+          </article>
+
+          <!-- Profil 5 -->
+          <article class="profile-bar-card">
+            <div class="profile-photo-box">
+              <img src="asset/images/profil-avatar.png" alt="Foto Profil Maghfira Ulil Azizah"
+                class="profile-avatar-img" loading="lazy" />
+            </div>
+            <div class="profile-details-grid">
+              <div class="pd-row"><span class="pd-label">Nama</span><span class="pd-sep">:</span><span
+                  class="pd-val pd-name">Maghfira Ulil Azizah</span></div>
+              <div class="pd-row"><span class="pd-label">NIM</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104047</span></div>
+              <div class="pd-row"><span class="pd-label">Kelas</span><span class="pd-sep">:</span><span
+                  class="pd-val">2025A</span></div>
+              <div class="pd-row"><span class="pd-label">Program Studi</span><span class="pd-sep">:</span><span
+                  class="pd-val">S1 Teknologi Pendidikan</span></div>
+              <div class="pd-row"><span class="pd-label">Institusi</span><span class="pd-sep">:</span><span
+                  class="pd-val">PSDKU Kampus 5 Magetan, Universitas Negeri Surabaya (UNESA)</span></div>
+              <div class="pd-row"><span class="pd-label">Alamat</span><span class="pd-sep">:</span><span
+                  class="pd-val">Desa Sumbersawit Kec. sidorejKab. Magetan</span></div>
+              <div class="pd-row"><span class="pd-label">Email</span><span class="pd-sep">:</span><span
+                  class="pd-val">25112104047@mhs.unesa.ac.id</span></div>
+              <div class="pd-row"><span class="pd-label">WhatsApp</span><span class="pd-sep">:</span><span
+                  class="pd-val">082146302147</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="mat-nav-btns">
+        <button class="btn btn-outline" onclick="goHome()">← Kembali ke Beranda</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Dunia Bakteri</p>
+        <p>Multimedia pembelajaran Biologi SMA/MA untuk mengenal, mengamati, dan mengidentifikasi bakteri melalui materi
+          interaktif dan laboratorium mikroskop virtual.</p>
+      </div>
+      <nav aria-label="Menu footer">
+        <h2>Pembelajaran</h2>
+        <ul>
+          <li><a href="#" onclick="navigateTo('objectives'); return false;">Tujuan Belajar</a></li>
+          <li><a href="#" onclick="navigateTo('material'); return false;">Materi</a></li>
+          <li><a href="#" onclick="navigateTo('types'); return false;">Jenis Bakteri</a></li>
+          <li><a href="#" onclick="navigateTo('microscope'); return false;">Lab Mikroskop</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Menu latihan dan referensi">
+        <h2>Latihan &amp; Info</h2>
+        <ul>
+          <li><a href="#" onclick="navigateTo('experiment'); return false;">Eksperimen</a></li>
+          <li><a href="#" onclick="navigateTo('quiz'); return false;">Kuis</a></li>
+          <li><a href="#" onclick="navigateTo('evaluation'); return false;">Evaluasi</a></li>
+          <li><a href="#" onclick="navigateTo('references'); return false;">Profil &amp; Referensi</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom">Visualisasi bakteri pada simulasi merupakan representasi pembelajaran yang disederhanakan,
+      bukan citra mikroskopis laboratorium asli.</p>
+  </footer>
+
+
+  <script src="app.js"></script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/gsap/lenis.min.js"></script>
+  <script src="animations.js"></script>
+</body>
+
+</html>
