@@ -3311,6 +3311,16 @@ body {
 .qtc-icon {
   font-size: 2.5rem;
   margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qtc-icon img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
 }
 
 .quiz-type-card h3 {
@@ -8004,32 +8014,47 @@ html.gsap-ready {
   overflow: hidden;
 }
 
-#page-microscope .micro-svg {
+#page-microscope .micro-svg,
+#page-microscope .micro-img {
   width: 100%;
   max-height: 330px;
+  object-fit: contain;
   display: block;
   margin: 0 auto;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.52));
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 #page-microscope .micro-hot {
-  transition: filter 0.22s ease, opacity 0.22s ease;
+  transition: filter 0.22s ease, opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
 }
 
 #page-microscope .micro-hot:hover {
-  filter: brightness(1.35) drop-shadow(0 0 6px rgba(79, 209, 197, 0.55));
+  filter: brightness(1.25) drop-shadow(0 0 6px rgba(79, 209, 197, 0.55));
 }
 
 #page-microscope .micro-label {
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: inherit;
   font-size: 0.68rem;
   font-weight: 600;
-  color: rgba(235, 248, 245, 0.92);
-  background: rgba(8, 18, 17, 0.78);
-  border: 1px solid rgba(79, 209, 197, 0.28);
-  padding: 3px 8px;
-  border-radius: 6px;
+  color: rgba(235, 248, 245, 0.94);
+  background: rgba(8, 18, 17, 0.82);
+  border: 1px solid rgba(79, 209, 197, 0.30);
+  padding: 4px 9px;
+  border-radius: 7px;
   backdrop-filter: blur(6px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+#page-microscope .micro-label:hover,
+#page-microscope .micro-label.active {
+  background: rgba(17, 94, 89, 0.92);
+  border-color: var(--lab-accent);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 #page-microscope .micro-part-info {

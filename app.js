@@ -951,6 +951,8 @@ function initMicroscopePage() {
   // Microscope part info
   document.querySelectorAll('.micro-hot').forEach(el => {
     el.addEventListener('click', () => {
+      document.querySelectorAll('.micro-hot').forEach(h => h.classList.remove('active'));
+      el.classList.add('active');
       const part = el.dataset.part;
       const infoEl = document.getElementById('microPartInfo');
       const partInfo = {

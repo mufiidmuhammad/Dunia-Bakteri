@@ -10,7 +10,7 @@
     if (root.getAttribute('data-motion') === 'reduce') return true;
     try {
       if (localStorage.getItem('dunia-bakteri-motion') === 'reduce') return true;
-    } catch (e) {}
+    } catch (e) { }
     return false;
   }
 
