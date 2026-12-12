@@ -8546,7 +8546,7 @@ html.gsap-ready {
   --home-accent: #1f9d8a;
   --home-accent-soft: rgba(43, 181, 160, 0.14);
   --home-accent-border: rgba(43, 181, 160, 0.34);
-  --home-panel-bg: rgba(255, 255, 255, 0.70);
+  --home-panel-bg: rgba(255, 255, 255, 0.84);
   --home-cta-bg: linear-gradient(135deg, rgba(43, 122, 108, 0.12) 0%, rgba(255, 255, 255, 0.66) 100%);
   --home-focus-ring: 0 0 0 3px rgba(43, 181, 160, 0.26);
 }
@@ -8555,62 +8555,110 @@ html.gsap-ready {
   --home-accent: #4fd1c5;
   --home-accent-soft: rgba(79, 209, 197, 0.13);
   --home-accent-border: rgba(79, 209, 197, 0.32);
-  --home-panel-bg: rgba(18, 28, 27, 0.72);
+  --home-panel-bg: rgba(14, 23, 22, 0.84);
   --home-cta-bg: linear-gradient(135deg, rgba(24, 54, 50, 0.50) 0%, rgba(18, 28, 27, 0.76) 100%);
   --home-focus-ring: 0 0 0 3px rgba(79, 209, 197, 0.26);
 }
 
-/* ---------- A. Kartu Maskot Hero (icon.png) ---------- */
-#page-home .hero-right {
+/* ---------- A. Layered Hero Composition & Karakter Full-Body ---------- */
+#page-home .landing-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
+  padding-top: clamp(28px, 4vh, 48px);
+  padding-bottom: clamp(32px, 5vh, 56px);
+}
+
+#page-home .hero-main {
+  position: static;
+  display: block;
+  width: min(calc(100% - 2 * var(--gutter)), var(--container));
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 0 0 clamp(24px, 3.5vh, 36px);
+  box-sizing: border-box;
+}
+
+#page-home .hero-left {
+  position: relative;
+  z-index: 5;
+  max-width: 560px;
+}
+
+#page-home .hero-right {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - var(--container)) / 2 - 16px));
+  top: clamp(14px, 2.5vh, 32px);
+  bottom: clamp(12px, 2vh, 24px);
+  width: min(48vw, 620px);
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
   min-width: 0;
+  pointer-events: none;
 }
 
 #page-home .hero-mascot-card {
   position: relative;
-  isolation: isolate;
   width: 100%;
-  max-width: 520px;
+  height: 100%;
+  max-width: none;
   max-height: none;
-  margin-left: auto;
-  padding: 24px 24px 0;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--home-panel-bg);
-  -webkit-backdrop-filter: var(--blur-elevated);
-  backdrop-filter: var(--blur-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--home-radius);
-  box-shadow: var(--shadow);
+  justify-content: flex-end;
+  overflow: visible;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 #page-home .hero-mascot-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(60% 55% at 50% 62%, var(--home-accent-soft) 0%, transparent 72%),
-    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.10) 100%);
-  pointer-events: none;
+  display: none !important;
+  content: none !important;
 }
 
 #page-home .hero-mascot-img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 100%;
   max-width: 100%;
-  max-height: 400px;
+  max-height: min(88vh, 760px);
   object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.32));
+  object-position: right bottom;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.42));
   animation: homeMascotFloat 6s ease-in-out infinite;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+#page-home .hero-stats,
+#page-home .hero-search-wrap {
+  position: relative;
+  z-index: 5;
+  width: min(calc(100% - 2 * var(--gutter)), var(--container));
+  max-width: var(--container);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+#page-home .hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  align-items: stretch;
 }
 
 @keyframes homeMascotFloat {
@@ -8628,9 +8676,43 @@ html.gsap-ready {
   border-radius: var(--home-radius);
 }
 
-#page-home .stat-item,
-#page-home .hero-search-wrap {
+#page-home .stat-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  height: 100%;
+  padding: 20px 22px;
   background: var(--home-panel-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+#page-home .stat-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+#page-home .stat-label {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  margin-top: auto;
+}
+
+#page-home .hero-search-wrap {
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: var(--home-panel-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
 }
 
 #page-home .menu-card {
@@ -8638,10 +8720,33 @@ html.gsap-ready {
 }
 
 /* ---------- C. Pencarian Cepat ---------- */
+#page-home .hs-label {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#page-home .hs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: stretch;
+}
+
 #page-home .hs-field {
-  min-height: 46px;
+  height: 48px;
+  min-height: 48px;
+  min-width: 0;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--glass-border-outer);
   border-radius: var(--home-radius-sm);
   transition: all 0.24s ease;
+  box-sizing: border-box;
 }
 
 #page-home .hs-field:focus-within {
@@ -8649,9 +8754,40 @@ html.gsap-ready {
   box-shadow: var(--home-focus-ring);
 }
 
+#page-home .hs-field-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+#page-home .hs-field input,
+#page-home .hs-field select {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 1.25;
+}
+
 #page-home .hs-search-btn {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--home-radius-sm);
-  min-height: 46px;
+  box-sizing: border-box;
+}
+
+#page-home .hero-search-msg {
+  margin-top: 10px;
+}
+
+#page-home .hero-search-msg:empty {
+  display: none;
+  margin-top: 0;
 }
 
 /* ---------- D. Tombol Hero: aksen teal konsisten ---------- */
@@ -8813,24 +8949,134 @@ html.gsap-ready {
 
 /* ---------- I. Responsivitas ---------- */
 @media (max-width: 1024px) {
-  #page-home .hero-mascot-card {
+  #page-home .hero-left {
     max-width: 440px;
-    margin-inline: auto;
+  }
+
+  #page-home .hero-right {
+    right: var(--gutter);
+    top: 20px;
+    bottom: auto;
+    height: 430px;
+    width: min(46vw, 440px);
+    align-items: flex-start;
   }
 
   #page-home .hero-mascot-img {
-    max-height: 340px;
+    max-height: 430px;
+    object-position: right top;
+  }
+
+  #page-home .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #page-home .hs-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   }
 }
 
 @media (max-width: 768px) {
-  #page-home .hero-mascot-card {
+  #page-home .landing-hero {
+    min-height: 100svh;
+    width: 100%;
     max-width: 100%;
-    padding: 18px 18px 0;
+    overflow-x: hidden;
+    justify-content: flex-start;
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  #page-home .hero-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 var(--gutter);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #page-home .hero-left {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #page-home .lh-subtitle {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  #page-home .hero-cta-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100%;
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  #page-home .hero-cta-row > * {
+    flex: 1 1 180px;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  #page-home .hero-stats {
+    width: min(calc(100% - 2 * var(--gutter)), var(--container));
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-inline: auto;
+  }
+
+  #page-home .stat-item {
+    min-height: 104px;
+    padding: 16px;
+  }
+
+  #page-home .hero-search-wrap {
+    width: min(calc(100% - 2 * var(--gutter)), var(--container));
+    max-width: 100%;
+    padding: 16px;
+    margin-inline: auto;
+  }
+
+  #page-home .hs-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #page-home .hs-field,
+  #page-home .hs-search-btn {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    min-width: 0;
+  }
+
+  #page-home .hero-right {
+    position: relative;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    margin-top: 4px;
+    margin-bottom: -18px;
+  }
+
+  #page-home .hero-mascot-card {
+    justify-content: center;
+    height: auto;
   }
 
   #page-home .hero-mascot-img {
-    max-height: 300px;
+    width: min(88vw, 380px);
+    height: auto;
+    max-height: 360px;
+    object-position: center bottom;
   }
 
   #page-home .menu-section-header {
