@@ -7935,23 +7935,34 @@ html.gsap-ready {
   --lab-accent: #2bb5a0;
   --lab-accent-soft: rgba(43, 181, 160, 0.14);
   --lab-accent-border: rgba(43, 181, 160, 0.34);
-  --lab-panel-bg: rgba(255, 255, 255, 0.68);
-  --lab-inner-bg: rgba(255, 255, 255, 0.78);
+  --lab-panel-bg: rgba(255, 255, 255, 0.78);
+  --lab-inner-bg: rgba(255, 255, 255, 0.84);
   --lab-inner-border: rgba(20, 42, 35, 0.14);
   --lab-stage-bg: radial-gradient(circle at 50% 45%, #0f2421 0%, #071110 100%);
   --lab-focus-ring: 0 0 0 3px rgba(43, 181, 160, 0.24);
+  min-height: 100vh;
   padding-bottom: 48px;
+  background-image:
+    linear-gradient(180deg, rgba(243, 241, 236, 0.62) 0%, rgba(243, 241, 236, 0.72) 85%, var(--bg) 100%),
+    url("asset/images/landing/bg-lab-hero.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
 }
 
 :root[data-theme="dark"] #page-microscope {
   --lab-accent: #4fd1c5;
   --lab-accent-soft: rgba(79, 209, 197, 0.13);
   --lab-accent-border: rgba(79, 209, 197, 0.32);
-  --lab-panel-bg: rgba(18, 28, 27, 0.72);
-  --lab-inner-bg: rgba(11, 18, 18, 0.62);
+  --lab-panel-bg: rgba(14, 23, 22, 0.80);
+  --lab-inner-bg: rgba(11, 18, 18, 0.72);
   --lab-inner-border: rgba(255, 255, 255, 0.11);
   --lab-stage-bg: radial-gradient(circle at 50% 45%, #0d221f 0%, #050b0a 100%);
   --lab-focus-ring: 0 0 0 3px rgba(79, 209, 197, 0.24);
+  background-image:
+    linear-gradient(180deg, rgba(11, 16, 17, 0.56) 0%, rgba(11, 16, 17, 0.72) 85%, var(--bg) 100%),
+    url("asset/images/landing/bg-lab-hero.png");
 }
 
 /* Satu Container Utama: sejajarkan seluruh bagian di bawah page-header */
