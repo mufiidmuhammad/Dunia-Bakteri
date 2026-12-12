@@ -8567,25 +8567,59 @@ html.gsap-ready {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: clamp(28px, 4vh, 48px);
-  padding-bottom: clamp(32px, 5vh, 56px);
+  justify-content: flex-end;
+  padding-top: clamp(20px, 3vh, 36px);
+  padding-bottom: clamp(24px, 3.5vh, 40px);
 }
 
 #page-home .hero-main {
   position: static;
-  display: block;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   width: min(calc(100% - 2 * var(--gutter)), var(--container));
   max-width: var(--container);
   margin-inline: auto;
-  padding: 0 0 clamp(24px, 3.5vh, 36px);
+  padding: clamp(16px, 2.5vh, 28px) 0;
   box-sizing: border-box;
 }
 
 #page-home .hero-left {
   position: relative;
   z-index: 5;
-  max-width: 560px;
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#page-home .lh-badge {
+  margin-inline: auto;
+  margin-bottom: 16px;
+}
+
+#page-home .lh-title {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+#page-home .lh-subtitle {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 48ch;
+  margin-bottom: 24px;
+}
+
+#page-home .hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
 }
 
 #page-home .hero-right {
@@ -8949,8 +8983,16 @@ html.gsap-ready {
 
 /* ---------- I. Responsivitas ---------- */
 @media (max-width: 1024px) {
+  #page-home .hero-main {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
   #page-home .hero-left {
-    max-width: 440px;
+    max-width: 410px;
+    margin-left: 0;
+    margin-right: auto;
   }
 
   #page-home .hero-right {
@@ -8958,7 +9000,7 @@ html.gsap-ready {
     top: 20px;
     bottom: auto;
     height: 430px;
-    width: min(46vw, 440px);
+    width: min(46vw, 430px);
     align-items: flex-start;
   }
 
@@ -8988,8 +9030,10 @@ html.gsap-ready {
   }
 
   #page-home .hero-main {
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 16px;
     padding: 0 var(--gutter);
     max-width: 100%;
