@@ -1772,10 +1772,9 @@ document.addEventListener('dragleave', e => {
 let canvasTime = 0;
 function animateCanvas() {
   canvasTime += 0.02;
-  if (AppState.microscope.specimen) {
+  if (AppState.currentPage === 'microscope' && AppState.microscope.specimen) {
     drawMicroscopyAnimated();
-  }
-  if (document.getElementById('expSpecimen')?.value) {
+  } else if (AppState.currentPage === 'experiment' && document.getElementById('expSpecimen')?.value) {
     drawExpLabAnimated();
   }
   requestAnimationFrame(animateCanvas);
