@@ -302,35 +302,40 @@ const QUIZ_TF = [
 const QUIZ_IMG = [
   {
     q: 'Bakteri terlihat tersusun dalam rantai panjang seperti mutiara. Berdasarkan susunannya, bakteri ini termasuk...?',
-    visual: '⚫⚫⚫⚫⚫ (rantai)',
+    visualImg: 'asset/images/kuis/Streptococcus.png',
+    visualCaption: 'Susunan rantai',
     opts: ['A. Staphylococcus', 'B. Streptococcus', 'C. Diplococcus', 'D. Bacillus'],
     ans: 1, topic: 'Bentuk Bakteri',
     feedback: '"Strepto" berarti rantai. Streptococcus tersusun dalam rantai panjang karena sel membelah dalam satu bidang dan tidak terpisah sempurna.'
   },
   {
     q: 'Bakteri berbentuk batang pendek yang lurus diamati pada lensa 40×. Bakteri ini kemungkinan adalah...',
-    visual: '═══ (batang)',
+    visualImg: 'asset/images/kuis/E. Coli.png',
+    visualCaption: 'Bentuk batang',
     opts: ['A. Vibrio cholerae', 'B. Spirillum volutans', 'C. Escherichia coli', 'D. Staphylococcus aureus'],
     ans: 2, topic: 'Bentuk Bakteri',
     feedback: 'E. coli adalah bakteri bacillus (batang) gram-negatif berbentuk batang pendek lurus. Vibrio berbentuk koma, Spirillum berbentuk spiral, Staphylococcus berbentuk bulat.'
   },
   {
     q: 'Seorang siswa mengamati bakteri dan melihat bentuk spiral kaku dengan flagel di kedua ujungnya. Bakteri apakah itu?',
-    visual: '〜〜〜 (spiral)',
+    visualImg: 'asset/images/kuis/Spirillum.png',
+    visualCaption: 'Bentuk spiral',
     opts: ['A. Vibrio cholerae', 'B. Streptococcus', 'C. Spirillum volutans', 'D. Lactobacillus'],
     ans: 2, topic: 'Bentuk Bakteri',
     feedback: 'Spirillum adalah bakteri berbentuk spiral kaku (helix) yang bergerak dengan flagel amfitrik (di kedua ujung). Berbeda dengan Vibrio yang hanya setengah spiral.'
   },
   {
     q: 'Jika kamu melihat bakteri berbentuk tandan anggur pada mikroskop, itu adalah...',
-    visual: '🍇 (gerombol)',
+    visualImg: 'asset/images/kuis/Staphylococcus aureus.png',
+    visualCaption: 'Gerombol seperti anggur',
     opts: ['A. Streptococcus', 'B. Staphylococcus', 'C. Bacillus', 'D. Vibrio'],
     ans: 1, topic: 'Bentuk Bakteri',
     feedback: '"Staphylo" berarti tandan anggur. Staphylococcus tersusun dalam gerombol tidak beraturan karena membelah dalam berbagai bidang.'
   },
   {
     q: 'Pengamatan dengan lensa 100× oil immersion memungkinkan melihat detail bakteri dengan pembesaran total...',
-    visual: '🔬 100× + 👁 10× = ?',
+    visualImg: 'asset/images/kuis/microscope.png',
+    visualCaption: '100× + 10× = ?',
     opts: ['A. 100×', 'B. 400×', 'C. 1000×', 'D. 10×'],
     ans: 2, topic: 'Mikroskop',
     feedback: '10 × 100 = 1000×. Oil immersion lens memerlukan minyak imersi di antara preparat dan lensa untuk meningkatkan indeks bias dan resolusi pada pembesaran sangat tinggi.'
@@ -905,6 +910,44 @@ function renderBacteriaGallery() {
 let microscopyAnimId = null;
 let microscopyParticles = [];
 
+const LAB_SPECIMEN_ICON_PATHS = {
+  ecoli: 'asset/images/lab/E. Coli.png',
+  staph: 'asset/images/lab/S. aureus.png',
+  strep: 'asset/images/lab/Streptococcus.png',
+  bacillus: 'asset/images/lab/B. subtilis.png',
+  vibrio: 'asset/images/lab/V. cholerae.png',
+  spirillum: 'asset/images/lab/Spirillum.png'
+};
+
+const LAB_SPECIMEN_IMAGES = {};
+Object.entries(LAB_SPECIMEN_ICON_PATHS).forEach(([key, src]) => {
+  const img = new Image();
+  img.onload = () => {
+    if (AppState.microscope.specimen === key) drawMicroscopy();
+    if (document.getElementById('expSpecimen')?.value === key) updateExpLab();
+  };
+  img.src = src;
+  LAB_SPECIMEN_IMAGES[key] = img;
+});
+
+function drawSpecimenLensIcon(ctx, specimen, bSize, quality, db, magnification, seed) {
+  const img = LAB_SPECIMEN_IMAGES[specimen];
+  if (img && img.complete && img.naturalWidth > 0) {
+    const baseDim = bSize * 3.4;
+    const aspect = img.naturalWidth / img.naturalHeight;
+    const drawW = aspect >= 1 ? baseDim : baseDim * aspect;
+    const drawH = aspect >= 1 ? baseDim / aspect : baseDim;
+    const blurAmt = (quality * 0.18).toFixed(1);
+    if ('filter' in ctx && quality > 2) {
+      ctx.filter = `blur(${blurAmt}px)`;
+    }
+    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+    if ('filter' in ctx) ctx.filter = 'none';
+    return;
+  }
+  drawBacteriaShape(ctx, db.shape, bSize, db.color1, db.color2, magnification, seed);
+}
+
 function initMicroscopePage() {
   // Specimen buttons
   const grid = document.getElementById('specimenGrid');
@@ -1004,7 +1047,7 @@ function updateMicroscopeView() {
     document.getElementById('obsDescription').innerHTML = `
       <p><strong>${db.name}</strong> – ${desc}</p>
       <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-outline" style="font-size:0.75rem;padding:5px 12px;border-radius:20px;" onclick="toggleRealSample('${specimen}')">📷 Lihat Foto Preparat</button>
+        <button class="btn btn-outline" style="font-size:0.75rem;padding:5px 12px;border-radius:20px;" onclick="toggleRealSample('${specimen}')">Lihat Foto Preparat</button>
         <span style="font-size:0.75rem;color:var(--text-muted)">File: <code>${sampleImg}</code></span>
       </div>
       <div id="realSampleBox" style="display:none;margin-top:12px;text-align:center;">
@@ -1031,13 +1074,13 @@ function updateFocusIndicator() {
   const textEl = document.getElementById('focusText');
 
   if (quality <= 10) {
-    iconEl.textContent = '🟢'; textEl.textContent = 'Fokus Optimal!';
+    iconEl.textContent = ''; textEl.textContent = 'Fokus Optimal!';
     AppState.identificationDone = true;
     checkBadges(AppState.progress, AppState.completedPages.size);
   } else if (quality <= 25) {
-    iconEl.textContent = '🟡'; textEl.textContent = 'Hampir Fokus...';
+    iconEl.textContent = ''; textEl.textContent = 'Hampir Fokus...';
   } else {
-    iconEl.textContent = '🔴'; textEl.textContent = 'Tidak fokus – atur slider fokus.';
+    iconEl.textContent = ''; textEl.textContent = 'Tidak fokus – atur slider fokus.';
   }
 }
 
@@ -1107,7 +1150,7 @@ function drawMicroscopy() {
     ctx.rotate(angle);
     ctx.globalAlpha = alpha;
 
-    drawBacteriaShape(ctx, db.shape, bSize, db.color1, db.color2, magnification, seed);
+    drawSpecimenLensIcon(ctx, specimen, bSize, quality, db, magnification, seed);
 
     ctx.restore();
   }
@@ -1246,7 +1289,7 @@ function resetMicroscope() {
   document.getElementById('obsDescription').innerHTML = '<p>Pilih preparat dan atur parameter untuk mulai pengamatan.</p>';
   document.getElementById('identifyBtn').style.display = 'none';
   document.getElementById('identificationQuiz').style.display = 'none';
-  document.getElementById('focusIcon').textContent = '🔴';
+  document.getElementById('focusIcon').textContent = '';
   document.getElementById('focusText').textContent = 'Atur fokus menggunakan slider';
   document.getElementById('totalMag').textContent = '40×';
   drawMicroscopy();
@@ -1278,14 +1321,14 @@ function showIdentification() {
       if (key === specimen) {
         if (typeof window.playAppSfx === 'function') window.playAppSfx('correct');
         btn.classList.add('correct');
-        fb.innerHTML = `<div style="background:#d4f1e4;color:var(--primary-dark);padding:10px 14px;border-radius:8px;font-size:0.85rem">✅ <strong>Benar!</strong> Itu memang <em>${db.name}</em>. ${db.desc}</div>`;
+        fb.innerHTML = `<div style="background:#d4f1e4;color:var(--primary-dark);padding:10px 14px;border-radius:8px;font-size:0.85rem"><strong>Benar!</strong> Itu memang <em>${db.name}</em>. ${db.desc}</div>`;
         AppState.identificationDone = true;
         checkBadges(AppState.progress, AppState.completedPages.size);
       } else {
         if (typeof window.playAppSfx === 'function') window.playAppSfx('error');
         btn.classList.add('wrong');
         document.querySelectorAll('.id-option').forEach(b => { if (b.textContent.includes(db.name)) b.classList.add('correct'); });
-        fb.innerHTML = `<div style="background:#ffe0d9;color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem">❌ <strong>Belum tepat.</strong> Perhatikan bentuk dan susunannya. Jawaban yang benar adalah <em>${db.name}</em>. Bentuk: ${db.shape}.</div>`;
+        fb.innerHTML = `<div style="background:#ffe0d9;color:#c0392b;padding:10px 14px;border-radius:8px;font-size:0.85rem"><strong>Belum tepat.</strong> Perhatikan bentuk dan susunannya. Jawaban yang benar adalah <em>${db.name}</em>. Bentuk: ${db.shape}.</div>`;
       }
     });
     optionsEl.appendChild(btn);
@@ -1341,7 +1384,7 @@ function updateExpLab() {
     ctx.translate(Math.max(15, Math.min(185, bx)), Math.max(15, Math.min(185, by)));
     ctx.rotate(seed * 0.3);
     ctx.globalAlpha = 0.8;
-    drawBacteriaShape(ctx, db.shape, bSize, db.color1, db.color2, lensVal, seed);
+    drawSpecimenLensIcon(ctx, specimenKey, bSize, 0, db, lensVal, seed);
     ctx.restore();
   }
   ctx.restore();
@@ -1505,7 +1548,11 @@ function renderQuestion() {
   pBar.style.width = ((currentQIndex / currentQuestions.length) * 100) + '%';
   document.getElementById('liveScore').textContent = currentScore;
 
-  qText.innerHTML = `<span style="color:var(--text-muted);font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px">Soal ${currentQIndex + 1}</span><br>${q.q}${q.visual ? `<div style="margin-top:10px;font-size:1.2rem;letter-spacing:4px;color:var(--primary)">${q.visual}</div>` : ''}`;
+  if (q.visualImg) {
+    qText.innerHTML = `<span class="q-label">Soal ${currentQIndex + 1}</span><div class="quiz-question-with-visual"><div class="quiz-visual-box"><img src="${q.visualImg}" alt="${q.visualCaption || 'Visual soal'}" class="quiz-visual-img" />${q.visualCaption ? `<span class="quiz-visual-caption">${q.visualCaption}</span>` : ''}</div><div class="quiz-question-copy">${q.q}</div></div>`;
+  } else {
+    qText.innerHTML = `<span class="q-label">Soal ${currentQIndex + 1}</span><br>${q.q}${q.visual ? `<div style="margin-top:10px;font-size:1.2rem;letter-spacing:4px;color:var(--primary)">${q.visual}</div>` : ''}`;
+  }
 
   qFb.style.display = 'none';
   nextBtn.style.display = 'none';
@@ -1651,14 +1698,14 @@ function updateEvaluationPage() {
     const recList = document.getElementById('evalRecList');
     recList.innerHTML = '';
     const recs = [
-      { icon: '📚', text: 'Pelajari ulang materi Struktur Bakteri', page: 'material' },
-      { icon: '🔬', text: 'Coba lagi simulasi Laboratorium Mikroskop', page: 'microscope' },
-      { icon: '📝', text: 'Kerjakan kuis dengan jenis soal berbeda', page: 'quiz' }
+      { text: 'Pelajari ulang materi Struktur Bakteri', page: 'material' },
+      { text: 'Coba lagi simulasi Laboratorium Mikroskop', page: 'microscope' },
+      { text: 'Kerjakan kuis dengan jenis soal berbeda', page: 'quiz' }
     ];
     recs.forEach(r => {
       const div = document.createElement('div');
       div.className = 'eval-rec-item';
-      div.innerHTML = `${r.icon} ${r.text} <button class="btn btn-sm btn-primary" onclick="navigateTo('${r.page}')" style="margin-left:auto">Pelajari</button>`;
+      div.innerHTML = `${r.text} <button class="btn btn-sm btn-primary" onclick="navigateTo('${r.page}')" style="margin-left:auto">Pelajari</button>`;
       recList.appendChild(div);
     });
   }
@@ -1728,8 +1775,91 @@ function animateCanvas() {
   if (AppState.microscope.specimen) {
     drawMicroscopyAnimated();
   }
+  if (document.getElementById('expSpecimen')?.value) {
+    drawExpLabAnimated();
+  }
   requestAnimationFrame(animateCanvas);
 }
+
+function drawExpLabAnimated() {
+  const canvas = document.getElementById('expCanvas');
+  if (!canvas || !canvas.getContext) return;
+  const specimenKey = document.getElementById('expSpecimen')?.value;
+  if (!specimenKey) return;
+
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const lensVal = parseInt(document.getElementById('expLens')?.value || '40', 10);
+  const db = BACTERIA_DB[specimenKey];
+  if (!db) return;
+
+  ctx.clearRect(0, 0, W, H);
+  const gradient = ctx.createRadialGradient(W / 2, H / 2, 8, W / 2, H / 2, W / 2);
+  gradient.addColorStop(0, 'hsl(160, 50%, 16%)');
+  gradient.addColorStop(1, 'hsl(160, 40%, 6%)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+
+  const scale = lensVal / 20;
+  const speed = 0.4 / Math.max(0.5, scale);
+
+  ctx.save();
+  for (let i = 0; i < 10; i++) {
+    const seed = i * 141.4;
+    const bx = W / 2 + Math.sin(seed * 0.01 + canvasTime * speed) * W * 0.35;
+    const by = H / 2 + Math.cos(seed * 0.013 + canvasTime * speed * 0.7) * H * 0.35;
+    const cx = Math.max(15, Math.min(W - 15, bx));
+    const cy = Math.max(15, Math.min(H - 15, by));
+    const angle = seed * 0.3 + canvasTime * 0.3;
+    const bSize = 5 * scale * (0.8 + Math.sin(seed) * 0.2);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.globalAlpha = 0.85;
+    drawSpecimenLensIcon(ctx, specimenKey, bSize, 0, db, lensVal, seed);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  const vign = ctx.createRadialGradient(100, 100, 70, 100, 100, 110);
+  vign.addColorStop(0, 'transparent');
+  vign.addColorStop(1, 'rgba(0,0,0,0.6)');
+  ctx.fillStyle = vign;
+  ctx.fillRect(0, 0, W, H);
+}
+
+// Keyboard shortcuts for Quiz: A/B/C/D for options, Enter for Lanjut / Lihat Hasil
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (AppState.currentPage !== 'quiz') return;
+  const quizArea = document.getElementById('quizArea');
+  if (!quizArea || quizArea.style.display === 'none') return;
+
+  if (e.key === 'Enter') {
+    const nextBtn = document.getElementById('nextQBtn');
+    if (nextBtn && nextBtn.style.display !== 'none') {
+      e.preventDefault();
+      nextBtn.click();
+    }
+    return;
+  }
+
+  if (currentQuizType !== 'pg' && currentQuizType !== 'img') return;
+
+  const keyMap = { a: 0, b: 1, c: 2, d: 3 };
+  const idx = keyMap[e.key.toLowerCase()];
+  if (idx === undefined) return;
+
+  const opts = document.querySelectorAll('#questionOptions .q-option');
+  const targetBtn = opts[idx];
+  if (targetBtn && !targetBtn.disabled && !targetBtn.classList.contains('disabled')) {
+    e.preventDefault();
+    targetBtn.click();
+  }
+});
 
 function drawMicroscopyAnimated() {
   const canvas = document.getElementById('microscopyCanvas');
@@ -1769,7 +1899,7 @@ function drawMicroscopyAnimated() {
     ctx.translate(cx, cy);
     ctx.rotate(angle);
     ctx.globalAlpha = Math.min(alpha, 1);
-    drawBacteriaShape(ctx, db.shape, bSize, db.color1, db.color2, magnification, seed);
+    drawSpecimenLensIcon(ctx, specimen, bSize, quality, db, magnification, seed);
     ctx.restore();
   }
 

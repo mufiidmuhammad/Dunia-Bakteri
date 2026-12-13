@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dunia Bakteri – Multimedia Pembelajaran Biologi Interaktif</title>
   <meta name="theme-color" content="#35533E" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A6%A0%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/jpeg" href="asset/images/favicon.jpg" />
+  <link rel="apple-touch-icon" href="asset/images/favicon.jpg" />
   <meta name="description"
     content="Multimedia pembelajaran interaktif Biologi SMA/MA tentang Dunia Bakteri. Eksplorasi, amati, dan identifikasi bakteri secara virtual." />
   <meta name="color-scheme" content="light dark" />
@@ -954,9 +954,9 @@
             <p>Pilih preparat dan atur parameter untuk mulai pengamatan.</p>
           </div>
           <button class="btn btn-primary" id="identifyBtn" onclick="showIdentification()"
-            style="display:none;margin-top:16px">🔎 Identifikasi Bakteri</button>
+            style="display:none;margin-top:16px">Identifikasi Bakteri</button>
           <div class="identification-quiz" id="identificationQuiz" style="display:none">
-            <h3>🧐 Berdasarkan pengamatanmu, bakteri apakah yang sedang kamu amati?</h3>
+            <h3>Berdasarkan pengamatanmu, bakteri apakah yang sedang kamu amati?</h3>
             <div class="id-options" id="idOptions"></div>
             <div class="id-feedback" id="idFeedback"></div>
           </div>
@@ -965,11 +965,11 @@
         <!-- Right: Controls -->
         <div class="lab-right">
           <div class="control-section">
-            <h3 class="ctrl-title">🧫 Pilih Preparat</h3>
+            <h3 class="ctrl-title">Pilih Preparat</h3>
             <div class="specimen-grid" id="specimenGrid"></div>
           </div>
           <div class="control-section">
-            <h3 class="ctrl-title">🔭 Lensa Objektif</h3>
+            <h3 class="ctrl-title">Lensa Objektif</h3>
             <div class="lens-buttons" id="lensButtons">
               <button class="lens-btn active" data-mag="4">4× <small>Scanning</small></button>
               <button class="lens-btn" data-mag="10">10× <small>Low Power</small></button>
@@ -980,7 +980,7 @@
               (Okuler 10× × Objektif 4×)</div>
           </div>
           <div class="control-section">
-            <h3 class="ctrl-title">🔍 Zoom</h3>
+            <h3 class="ctrl-title">Zoom</h3>
             <div class="slider-wrap">
               <span class="slider-label-l">0%</span>
               <input type="range" id="zoomSlider" class="custom-slider" min="0" max="100" value="50" />
@@ -989,27 +989,27 @@
             <div class="slider-value">Zoom: <span id="zoomValue">50</span>%</div>
           </div>
           <div class="control-section">
-            <h3 class="ctrl-title">🎯 Fokus</h3>
+            <h3 class="ctrl-title">Fokus</h3>
             <div class="slider-wrap">
               <span class="slider-label-l">Blur</span>
               <input type="range" id="focusSlider" class="custom-slider focus-slider" min="0" max="100" value="50" />
               <span class="slider-label-r">Blur</span>
             </div>
             <div class="focus-indicator" id="focusIndicator">
-              <span id="focusIcon">🔴</span>
+              <span id="focusIcon"></span>
               <span id="focusText">Atur fokus menggunakan slider</span>
             </div>
           </div>
           <div class="control-section">
-            <h3 class="ctrl-title">💡 Pencahayaan</h3>
+            <h3 class="ctrl-title">Pencahayaan</h3>
             <div class="slider-wrap">
-              <span class="slider-label-l">🌑</span>
+              <span class="slider-label-l">Gelap</span>
               <input type="range" id="lightSlider" class="custom-slider" min="0" max="100" value="70" />
-              <span class="slider-label-r">☀️</span>
+              <span class="slider-label-r">Terang</span>
             </div>
           </div>
           <div class="control-section">
-            <button class="btn btn-outline" onclick="resetMicroscope()" style="width:100%">🔄 Reset</button>
+            <button class="btn btn-outline" onclick="resetMicroscope()" style="width:100%">Reset</button>
           </div>
         </div>
       </div>
@@ -1023,7 +1023,8 @@
         <p class="page-desc">Lakukan pengamatan terstruktur dan catat hasil pengamatanmu.</p>
       </div>
       <div class="experiment-mission">
-        <div class="mission-icon">🎯</div>
+        <div class="mission-icon"><img src="asset/images/lab/microscope.png" alt="Misi Eksperimen"
+            class="mission-icon-img" /></div>
         <div class="mission-text">
           <h3>Misi Eksperimen</h3>
           <p>Amati beberapa preparat bakteri dan tentukan bentuk serta jenis bakterinya. Catat hasil pengamatanmu pada
@@ -1059,7 +1060,7 @@
           </div>
         </div>
         <div class="exp-record-form">
-          <h3>📋 Formulir Pengamatan</h3>
+          <h3>Formulir Pengamatan</h3>
           <div class="record-form-grid">
             <div class="form-group"><label>Nama Preparat</label><input type="text" id="recSpecimen"
                 placeholder="Nama bakteri..." /></div>
@@ -1083,7 +1084,7 @@
         </div>
       </div>
       <div class="obs-table-wrap">
-        <h3>📊 Tabel Hasil Pengamatan</h3>
+        <h3>Tabel Hasil Pengamatan</h3>
         <table class="obs-table" id="obsTable">
           <thead>
             <tr>
@@ -1105,7 +1106,7 @@
       </div>
       <div class="mat-nav-btns">
         <button class="btn btn-outline" onclick="goHome()">← Beranda</button>
-        <button class="btn btn-primary" onclick="navigateTo('quiz')">📝 Lanjut ke Kuis →</button>
+        <button class="btn btn-primary" onclick="navigateTo('quiz')">Lanjut ke Kuis →</button>
       </div>
     </section>
 
@@ -1212,7 +1213,7 @@
         <div id="evalObjectives"></div>
       </div>
       <div class="eval-recommendations" id="evalRecommendations" style="display:none">
-        <h3>💡 Rekomendasi Belajar</h3>
+        <h3>Rekomendasi Belajar</h3>
         <div id="evalRecList"></div>
       </div>
       <div class="mat-nav-btns">
@@ -1229,10 +1230,9 @@
         <p class="page-desc">Sumber materi dan referensi ilmiah yang digunakan dalam multimedia ini.</p>
       </div>
       <div class="ref-section">
-        <h2>📚 Buku Teks</h2>
+        <h2>Buku Teks</h2>
         <div class="ref-cards">
           <div class="ref-card">
-            <div class="ref-icon">📗</div>
             <div class="ref-body">
               <h4>Biologi untuk SMA/MA Kelas X</h4>
               <p>Campbell, N.A., Reece, J.B., Urry, L.A. (2008). <em>Biology</em>. 8th Edition. Pearson Benjamin
@@ -1240,7 +1240,6 @@
             </div>
           </div>
           <div class="ref-card">
-            <div class="ref-icon">📘</div>
             <div class="ref-body">
               <h4>Mikrobiologi Dasar</h4>
               <p>Tortora, G.J., Funke, B.R., Case, C.L. (2019). <em>Microbiology: An Introduction</em>. 13th Edition.
@@ -1248,7 +1247,6 @@
             </div>
           </div>
           <div class="ref-card">
-            <div class="ref-icon">📙</div>
             <div class="ref-body">
               <h4>Biologi Kurikulum Merdeka</h4>
               <p>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (2022). <em>Buku Siswa Biologi SMA/MA Kelas
@@ -1258,17 +1256,15 @@
         </div>
       </div>
       <div class="ref-section">
-        <h2>🌐 Sumber Digital</h2>
+        <h2>Sumber Digital</h2>
         <div class="ref-cards">
           <div class="ref-card">
-            <div class="ref-icon">🌍</div>
             <div class="ref-body">
               <h4>National Center for Biotechnology Information (NCBI)</h4>
               <p>Database ilmiah untuk informasi genetika dan mikrobiologi. <em>ncbi.nlm.nih.gov</em></p>
             </div>
           </div>
           <div class="ref-card">
-            <div class="ref-icon">🔬</div>
             <div class="ref-body">
               <h4>American Society for Microbiology</h4>
               <p>Sumber terpercaya untuk informasi mikrobiologi dan penelitian terkini. <em>asm.org</em></p>
@@ -1277,25 +1273,29 @@
         </div>
       </div>
       <div class="ref-section">
-        <h2>ℹ️ Tentang Multimedia Ini</h2>
+        <h2>Tentang Multimedia Ini</h2>
         <div class="about-card">
-          <div class="about-icon">🔬</div>
-          <div class="about-body">
-            <h3>Dunia Bakteri – Multimedia Pembelajaran Interaktif</h3>
-            <p><strong>Mata Pelajaran:</strong> Biologi</p>
-            <p><strong>Jenjang:</strong> SMA/MA Kelas X</p>
-            <p><strong>Topik:</strong> Mengenal, Mengamati, dan Mengidentifikasi Bakteri</p>
-            <p><strong>Fitur Utama:</strong> Simulasi Mikroskop Virtual, Kuis Interaktif, Drag & Drop, Diagram
-              Interaktif</p>
-            <div class="disclaimer"><strong>⚠️ Catatan Penting:</strong> Visualisasi bakteri dalam simulasi mikroskop
-              ini merupakan representasi pembelajaran yang disederhanakan, bukan citra mikroskopis laboratorium asli.
+          <div class="about-top">
+            <div class="about-icon">
+              <img src="asset/images/main-profil.png" alt="Dunia Bakteri" class="about-profile-img" loading="lazy" />
             </div>
+            <div class="about-body">
+              <h3>Dunia Bakteri – Multimedia Pembelajaran Interaktif</h3>
+              <p><strong>Mata Pelajaran:</strong> Biologi</p>
+              <p><strong>Jenjang:</strong> SMA/MA Kelas X</p>
+              <p><strong>Topik:</strong> Mengenal, Mengamati, dan Mengidentifikasi Bakteri</p>
+              <p><strong>Fitur Utama:</strong> Simulasi Mikroskop Virtual, Kuis Interaktif, Drag & Drop, Diagram
+                Interaktif</p>
+            </div>
+          </div>
+          <div class="disclaimer"><strong>Catatan Penting:</strong> Visualisasi bakteri dalam simulasi mikroskop
+            ini merupakan representasi pembelajaran yang disederhanakan, bukan citra mikroskopis laboratorium asli.
           </div>
         </div>
       </div>
 
       <div class="ref-section">
-        <h2>👤 Profil Pengembang</h2>
+        <h2>Profil Pengembang</h2>
         <div class="profile-bars-list">
           <!-- Profil 1 -->
           <article class="profile-bar-card">
@@ -1442,6 +1442,8 @@
         <p class="footer-brand">Dunia Bakteri</p>
         <p>Multimedia pembelajaran Biologi SMA/MA untuk mengenal, mengamati, dan mengidentifikasi bakteri melalui materi
           interaktif dan laboratorium mikroskop virtual.</p>
+        <p class="footer-disclaimer">Visualisasi bakteri pada simulasi merupakan representasi pembelajaran yang
+          disederhanakan, bukan citra mikroskopis laboratorium asli.</p>
       </div>
       <nav aria-label="Menu footer">
         <h2>Pembelajaran</h2>
@@ -1462,8 +1464,10 @@
         </ul>
       </nav>
     </div>
-    <p class="footer-bottom">Visualisasi bakteri pada simulasi merupakan representasi pembelajaran yang disederhanakan,
-      bukan citra mikroskopis laboratorium asli.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Dunia Bakteri - All Rights Reserved. | Illusm.std</p>
+      <p style="margin-top: 4px;">Diproduksi oleh kelompok 4 2025A</p>
+    </div>
   </footer>
 
 

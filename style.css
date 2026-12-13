@@ -3916,16 +3916,40 @@ body {
 
 .about-card {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  gap: 16px;
   background: linear-gradient(135deg, #f0fdfb, var(--bg2));
   border-radius: var(--radius);
   padding: 24px;
   border: 1px solid var(--primary);
 }
 
+.about-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.about-card .disclaimer {
+  margin-top: 0;
+  width: 100%;
+}
+
 .about-icon {
   font-size: 3rem;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-profile-img {
+  width: 150px;
+  height: auto;
+  max-height: 170px;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
 }
 
 .about-body h3 {
@@ -5439,12 +5463,25 @@ html[data-motion="reduce"] *::after {
   text-decoration: underline;
 }
 
+.footer-disclaimer {
+  margin-top: 1em;
+  font-size: 0.85rem;
+  opacity: 0.88;
+}
+
 .footer-bottom {
   max-width: var(--container);
   margin: var(--space-6) auto 0;
   padding-top: var(--space-4);
   border-top: 1px solid color-mix(in srgb, white 20%, transparent);
   font-size: .8rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .site-footer :focus-visible {
@@ -5952,8 +5989,10 @@ html[data-motion="reduce"] *::after {
     justify-content: stretch;
   }
 
-  .about-card {
+  .about-card,
+  .about-top {
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .section-head {
@@ -7508,6 +7547,66 @@ html.gsap-ready {
   box-shadow: inset 0 1px 0 var(--glass-specular);
 }
 
+#page-experiment .mission-icon-img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+.q-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quiz-question-with-visual {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.quiz-question-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.quiz-visual-box {
+  flex-shrink: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(13, 115, 119, 0.14);
+  border: 1px solid rgba(79, 209, 197, 0.25);
+}
+
+@media (max-width: 600px) {
+  .quiz-question-with-visual {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.quiz-visual-img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+}
+
+.quiz-visual-caption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-light, #4fd1c5);
+  letter-spacing: 0.02em;
+}
+
 #page-experiment .mission-text {
   min-width: 0;
   flex: 1;
@@ -8005,7 +8104,7 @@ html.gsap-ready {
 }
 
 #page-microscope .lab-left::before {
-  content: '🔬 Anatomi Mikroskop';
+  content: 'Anatomi Mikroskop';
   display: block;
   font-size: 0.96rem;
   font-weight: 700;
@@ -8116,7 +8215,7 @@ html.gsap-ready {
 }
 
 #page-microscope .lab-center::before {
-  content: '🔭 Lensa Pengamatan Virtual';
+  content: 'Lensa Pengamatan Virtual';
   display: block;
   width: 100%;
   font-size: 0.96rem;
@@ -8336,7 +8435,7 @@ html.gsap-ready {
 }
 
 #page-microscope .lab-right::before {
-  content: '🎛️ Panel Kontrol Mikroskop';
+  content: 'Panel Kontrol Mikroskop';
   display: block;
   font-size: 0.96rem;
   font-weight: 700;
